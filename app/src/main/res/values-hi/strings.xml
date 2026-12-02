@@ -116,4 +116,18 @@
     <string name="lyrics_load_failed">लिरिक्स लोड नहीं हो सके। इंटरनेट जाँचें।</string>
     <string name="lyrics_synced_label">सिंक्ड लिरिक्स</string>
     <string name="music_language_all_short">सभी</string>
+    <string name="audio_quality">ऑडियो क्वालिटी</string>
+    <string name="audio_quality_hint">स्ट्रीमिंग और डाउनलोड दोनों में लागू होगी। ज़्यादा क्वालिटी में ज़्यादा डेटा लगता है।</string>
+    <string name="quality_12">डेटा सेवर (12 kbps)</string>
+    <string name="quality_48">कम (48 kbps)</string>
+    <string name="quality_96">सामान्य (96 kbps)</string>
+    <string name="quality_160">अच्छी (160 kbps)</string>
+    <string name="quality_320">सबसे अच्छी (320 kbps)</string>
+    <string name="download">डाउनलोड</string>
+    <string name="download_started">डाउनलोड शुरू हुआ</string>
+    <string name="download_failed">डाउनलोड शुरू नहीं हो सका</string>
+    <string name="tab_local">लोकल</string>
+    <string name="local_permission_message">फ़ोन में सेव गाने चलाने के लिए एक्सेस दें।</string>
+    <string name="local_allow">एक्सेस दें</string>
+    <string name="local_empty">इस फ़ोन में कोई गाना नहीं मिला।</string>
 </resources>
