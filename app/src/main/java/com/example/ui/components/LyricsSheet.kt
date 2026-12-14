@@ -126,7 +126,7 @@ fun LyricsBottomSheet(
 }
 
 @Composable
-private fun LyricsList(
+internal fun LyricsList(
     lyrics: Lyrics,
     positionMs: Long?,
     onSeekTo: (Long) -> Unit

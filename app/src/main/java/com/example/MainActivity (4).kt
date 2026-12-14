@@ -216,6 +216,8 @@ fun EvaMusicApp(
     val currentSongStats by viewModel.currentSongStats.collectAsStateWithLifecycle()
     val activeLyricsSong by viewModel.activeLyricsSong.collectAsStateWithLifecycle()
     val lyricsState by viewModel.lyricsState.collectAsStateWithLifecycle()
+    val inlineLyricsState by viewModel.inlineLyricsState.collectAsStateWithLifecycle()
+    val inlineLyricsSongId by viewModel.inlineLyricsSongId.collectAsStateWithLifecycle()
     val activeCommentsSong by viewModel.activeCommentsSong.collectAsStateWithLifecycle()
     val commentsState by viewModel.commentsState.collectAsStateWithLifecycle()
 
@@ -318,7 +320,9 @@ fun EvaMusicApp(
                     onUserSwiped = { viewModel.markSwipedMusicFeed() },
                     onRetryFeed = { viewModel.loadInitialFeedAndTrending() },
                     selectedLanguages = musicLanguages,
-                    onSelectLanguage = { viewModel.selectMusicLanguage(it) }
+                    onSelectLanguage = { viewModel.selectMusicLanguage(it) },
+                    lyricsState = inlineLyricsState,
+                    lyricsSongId = inlineLyricsSongId
                 )
             }
 

@@ -87,10 +87,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.example.R
+import com.example.data.model.Lyrics
 import com.example.data.model.Song
 import com.example.data.model.SongStats
 import com.example.ui.components.BlurredBackgroundImage
 import com.example.ui.components.FollowChip
+import com.example.ui.components.LyricsList
 import com.example.ui.components.MonetagAd
 import com.example.ui.components.OutlinedUppercaseTitle
 import com.example.ui.theme.EvaBackground
@@ -138,6 +140,8 @@ fun MusicScreen(
     onRetryFeed: () -> Unit,
     selectedLanguages: Set<String> = emptySet(),
     onSelectLanguage: (String?) -> Unit = {},
+    lyricsState: UiState<Lyrics> = UiState.Loading,
+    lyricsSongId: String? = null,
     modifier: Modifier = Modifier
 ) {
     Box(
@@ -299,12 +303,21 @@ fun MusicScreen(
                     val song = queue[page]
                     val isCurrentPage = page == pagerState.currentPage
                     val isArtistFollowed = song.firstArtist.lowercase() in followedArtists
+                    val pageLyrics = if (isCurrentPage && lyricsSongId == song.id) {
+                        (lyricsState as? UiState.Success)?.data?.takeIf { !it.isEmpty }
+                    } else {
+                        null
+                    }
 
                     SongFeedPage(
                         song = song,
                         showAd = isCurrentPage,
                         isPaused = isCurrentPage && !isPlaying && !isBuffering,
                         isBuffering = isCurrentPage && isBuffering,
+                        isActivelyPlaying = isCurrentPage && isPlaying,
+                        lyrics = pageLyrics,
+                        positionMs = if (isCurrentPage) positionMs else null,
+                        onSeekTo = onSeekTo,
                         isArtistFollowed = isArtistFollowed,
                         onTapTogglePlay = onTogglePlayPause,
                         onDoubleTapLike = { onDoubleTapLike(song) },
@@ -517,12 +530,28 @@ private fun SongFeedPage(
     showAd: Boolean,
     isPaused: Boolean,
     isBuffering: Boolean,
+    isActivelyPlaying: Boolean,
+    lyrics: Lyrics?,
+    positionMs: Long?,
+    onSeekTo: (Long) -> Unit,
     isArtistFollowed: Boolean,
     onTapTogglePlay: () -> Unit,
     onDoubleTapLike: () -> Unit,
     onArtistClick: () -> Unit,
     onFollowClick: () -> Unit
 ) {
+    // After the song has really played for 2 seconds the poster swipes away and the lyrics
+    // (subtitles) take its place. The person can bring the poster back with the pill button.
+    var playedTwoSeconds by remember(song.id) { mutableStateOf(false) }
+    LaunchedEffect(song.id, isActivelyPlaying) {
+        if (isActivelyPlaying && !playedTwoSeconds) {
+            delay(2000L)
+            playedTwoSeconds = true
+        }
+    }
+    var lyricsChoice by remember(song.id) { mutableStateOf<Boolean?>(null) }
+    val showLyrics = lyrics != null && (lyricsChoice ?: playedTwoSeconds)
+
     var showHeartBurst by remember(song.id) { mutableStateOf(false) }
     val heartScale by animateFloatAsState(
         targetValue = if (showHeartBurst) 1.25f else 0.4f,
@@ -571,11 +600,22 @@ private fun SongFeedPage(
 
         Spacer(modifier = Modifier.height(14.dp))
 
-        // Full-width album art with gradient fade and big outlined title at bottom
+        // Poster area: the album art, which swipes up and away to reveal the lyrics.
         Box(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
+        ) {
+        androidx.compose.animation.AnimatedVisibility(
+            visible = !showLyrics,
+            enter = androidx.compose.animation.slideInVertically(tween(450)) { -it } + fadeIn(tween(450)),
+            exit = androidx.compose.animation.slideOutVertically(tween(450)) { -it } + fadeOut(tween(450)),
+            modifier = Modifier.fillMaxSize()
+        ) {
+        // Full-width album art with gradient fade and big outlined title at bottom
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
                 .clip(RoundedCornerShape(18.dp))
                 .background(EvaSurfaceElevated)
                 .pointerInput(song.id) {
@@ -684,6 +724,43 @@ private fun SongFeedPage(
                 )
             }
         }
+        }
+
+        // Lyrics (subtitles) slide in from below while the poster swipes up.
+        androidx.compose.animation.AnimatedVisibility(
+            visible = showLyrics,
+            enter = androidx.compose.animation.slideInVertically(tween(450)) { it } + fadeIn(tween(450)),
+            exit = androidx.compose.animation.slideOutVertically(tween(450)) { it } + fadeOut(tween(450)),
+            modifier = Modifier.fillMaxSize()
+        ) {
+            if (lyrics != null) {
+                InlineLyricsPanel(
+                    lyrics = lyrics,
+                    positionMs = positionMs,
+                    onSeekTo = onSeekTo
+                )
+            }
+        }
+
+        // Pill to switch between poster and lyrics by hand (only when lyrics exist).
+        if (lyrics != null) {
+            Text(
+                text = if (showLyrics) "Poster" else "Lyrics",
+                style = MaterialTheme.typography.labelLarge.copy(
+                    color = Color.White,
+                    fontWeight = FontWeight.SemiBold
+                ),
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(10.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(Color(0x990E0C13))
+                    .clickable { lyricsChoice = !showLyrics }
+                    .padding(horizontal = 14.dp, vertical = 6.dp)
+                    .testTag("music_lyrics_toggle")
+            )
+        }
+        }
 
         Spacer(modifier = Modifier.height(14.dp))
 
@@ -725,6 +802,22 @@ private fun SongFeedPage(
             )
         }
         Spacer(modifier = Modifier.height(6.dp))
+    }
+}
+
+@Composable
+private fun InlineLyricsPanel(
+    lyrics: Lyrics,
+    positionMs: Long?,
+    onSeekTo: (Long) -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .clip(RoundedCornerShape(18.dp))
+            .background(Color(0xE60E0C13))
+    ) {
+        LyricsList(lyrics = lyrics, positionMs = positionMs, onSeekTo = onSeekTo)
     }
 }
 

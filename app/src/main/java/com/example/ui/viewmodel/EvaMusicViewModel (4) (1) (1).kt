@@ -33,6 +33,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -126,6 +127,34 @@ class EvaMusicViewModel(
     val lyricsState: StateFlow<UiState<Lyrics>> = _lyricsState.asStateFlow()
 
     private var lyricsJob: Job? = null
+
+    // Lyrics of the song that is playing, loaded automatically so the player screen can show them
+    // in place of the poster after a couple of seconds.
+    private val _inlineLyricsSongId = MutableStateFlow<String?>(null)
+    val inlineLyricsSongId: StateFlow<String?> = _inlineLyricsSongId.asStateFlow()
+
+    private val _inlineLyricsState = MutableStateFlow<UiState<Lyrics>>(UiState.Loading)
+    val inlineLyricsState: StateFlow<UiState<Lyrics>> = _inlineLyricsState.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            playerManager.currentSong
+                .map { it?.id }
+                .distinctUntilChanged()
+                .collectLatest { songId ->
+                    _inlineLyricsSongId.value = songId
+                    _inlineLyricsState.value = UiState.Loading
+                    if (songId != null) {
+                        repository.fetchLyrics(songId)
+                            .onSuccess { _inlineLyricsState.value = UiState.Success(it) }
+                            .onFailure {
+                                _inlineLyricsState.value =
+                                    UiState.Error(it.localizedMessage ?: "Couldn't load lyrics")
+                            }
+                    }
+                }
+        }
+    }
 
     val sleepTimerEndMs: StateFlow<Long?> = playerManager.sleepTimerEndMs
 
