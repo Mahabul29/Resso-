@@ -1,0 +1,17 @@
+--- a/app/src/main/java/com/example/EvaMusicApplication (1).kt
++++ b/app/src/main/java/com/example/EvaMusicApplication (1).kt
+@@
+ import com.example.data.firebase.FirestoreMusicRepository
++import com.example.data.remote.RemoteApiConfig
+ import com.example.data.repository.MusicRepository
+@@
+     override fun onCreate() {
+         super.onCreate()
++        // Refresh the API base URL from GitHub. The last valid URL remains
++        // available if this request fails.
++        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
++            RemoteApiConfig.refresh(applicationContext)
++        }
++
+         playerManager = PlayerManager(this)
+         
