@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.components.glass
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -29,14 +30,12 @@ import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.PersonOutline
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -77,7 +76,6 @@ import com.example.ui.components.PlayShuffleActionRow
 import com.example.ui.components.SongListRow
 import com.example.ui.theme.EvaAccentDiagonalGradient
 import com.example.ui.theme.EvaAccentGradient
-import com.example.ui.theme.EvaBackground
 import com.example.ui.theme.EvaOrange
 import com.example.ui.theme.EvaOutline
 import com.example.ui.theme.EvaPinkRed
@@ -106,7 +104,6 @@ fun MeScreen(
     onOpenArtist: (String, String) -> Unit,
     onOpenMenu: (Song) -> Unit,
     onAuthMessage: (String) -> Unit,
-    onOpenSettings: () -> Unit,
     username: String = "",
     onUpdateProfile: ((name: String, username: String) -> Unit)? = null,
     modifier: Modifier = Modifier
@@ -114,10 +111,6 @@ fun MeScreen(
     var selectedTabIndex by rememberSaveable { mutableIntStateOf(0) }
     var showEditNameDialog by remember { mutableStateOf(false) }
     var isAuthBusy by remember { mutableStateOf(false) }
-
-    val librarySongs = remember(likedSongs, historySongs) {
-        (likedSongs + historySongs).distinctBy { it.id }
-    }
 
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -130,7 +123,7 @@ fun MeScreen(
         androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
     ) { granted -> localPermission = granted }
     androidx.compose.runtime.LaunchedEffect(localPermission, selectedTabIndex) {
-        if (selectedTabIndex == 4 && localPermission) {
+        if (selectedTabIndex == 3 && localPermission) {
             localSongs = com.example.util.LocalSongs.load(context)
             localLoaded = true
         }
@@ -139,7 +132,6 @@ fun MeScreen(
 
     val tabs = listOf(
         stringResource(R.string.tab_liked_songs),
-        stringResource(R.string.tab_library),
         stringResource(R.string.tab_artist),
         stringResource(R.string.tab_history),
         stringResource(R.string.tab_local)
@@ -148,7 +140,6 @@ fun MeScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(EvaBackground)
             .statusBarsPadding()
     ) {
         // Profile Header
@@ -157,7 +148,7 @@ fun MeScreen(
                 .fillMaxWidth()
                 .background(
                     Brush.verticalGradient(
-                        colors = listOf(Color(0x33FF2D5F), Color(0x14FF7A45), EvaBackground)
+                        colors = listOf(Color(0x33FF2D5F), Color(0x14FF7A45), Color.Transparent)
                     )
                 )
                 .padding(horizontal = 20.dp, vertical = 16.dp)
@@ -240,8 +231,7 @@ fun MeScreen(
                     Box(
                         modifier = Modifier
                             .clip(CircleShape)
-                            .background(EvaSurfaceElevated)
-                            .border(1.dp, EvaOutline, CircleShape)
+                            .glass(CircleShape)
                             .clickable(enabled = !isAuthBusy) {
                                 isAuthBusy = true
                                 if (authUser == null) {
@@ -290,21 +280,6 @@ fun MeScreen(
                         }
                     }
 
-                    Spacer(modifier = Modifier.width(6.dp))
-
-                    // Settings icon
-                    IconButton(
-                        onClick = onOpenSettings,
-                        modifier = Modifier
-                            .size(40.dp)
-                            .testTag("me_settings_button")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.Settings,
-                            contentDescription = stringResource(R.string.settings_open),
-                            tint = EvaTextPrimary
-                        )
-                    }
                 }
 
                 Spacer(modifier = Modifier.height(18.dp))
@@ -313,9 +288,7 @@ fun MeScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(EvaSurface)
-                        .border(1.dp, EvaOutline, RoundedCornerShape(16.dp))
+                        .glass(RoundedCornerShape(16.dp))
                         .padding(vertical = 12.dp),
                     horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
@@ -326,7 +299,7 @@ fun MeScreen(
             }
         }
 
-        // Tabs: Library | Artist | History
+        // Tabs: Liked | Artist | History | Local
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -415,37 +388,6 @@ fun MeScreen(
             }
 
             1 -> {
-                // Library (liked + recently played, sab ek jagah)
-                if (librarySongs.isEmpty()) {
-                    MeEmptyState(
-                        icon = Icons.Filled.FavoriteBorder,
-                        message = stringResource(R.string.empty_library)
-                    )
-                } else {
-                    LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(bottom = 20.dp)
-                    ) {
-                        item {
-                            PlayShuffleActionRow(
-                                onPlayClick = { onPlaySongs(librarySongs, 0, "Library") },
-                                onShuffleClick = { onShuffleSongs(librarySongs, "Library") },
-                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
-                            )
-                        }
-                        itemsIndexed(librarySongs, key = { _, song -> "lib_${song.id}" }) { _, song ->
-                            SongListRow(
-                                song = song,
-                                isCurrentlyPlaying = song.id == currentSongId,
-                                onClick = { onPlaySong(song) },
-                                onMenuClick = { onOpenMenu(song) }
-                            )
-                        }
-                    }
-                }
-            }
-
-            2 -> {
                 // Artist (Followed + Liked songs artists)
                 if (artists.isEmpty()) {
                     MeEmptyState(
@@ -503,7 +445,7 @@ fun MeScreen(
                 }
             }
 
-            3 -> {
+            2 -> {
                 // History
                 if (historySongs.isEmpty()) {
                     MeEmptyState(

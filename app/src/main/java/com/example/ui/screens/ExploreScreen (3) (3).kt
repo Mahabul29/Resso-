@@ -1,13 +1,14 @@
 package com.example.ui.screens
 
+import com.example.ui.components.EvaGlassOutline
+import com.example.ui.components.EvaGlassFill
+import com.example.ui.components.glass
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -26,7 +27,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
@@ -38,7 +38,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -59,11 +58,9 @@ import com.example.data.model.UserProfile
 import com.example.ui.components.MonetagAd
 import com.example.ui.components.SongListRow
 import com.example.ui.theme.EvaAccentGradient
-import com.example.ui.theme.EvaBackground
 import com.example.ui.theme.EvaOrange
 import com.example.ui.theme.EvaOutline
 import com.example.ui.theme.EvaPinkRed
-import com.example.ui.theme.EvaSurface
 import com.example.ui.theme.EvaSurfaceElevated
 import com.example.ui.theme.EvaTextMuted
 import com.example.ui.theme.EvaTextPrimary
@@ -71,12 +68,10 @@ import com.example.ui.theme.EvaTextSecondary
 import com.example.ui.viewmodel.UiState
 import com.example.util.AppConstants
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ExploreScreen(
     searchQuery: String,
     selectedCategory: String?,
-    recentSearches: List<String>,
     trendingState: UiState<List<Song>>,
     searchResultsState: UiState<List<Song>>,
     artistResults: List<ArtistInfo>,
@@ -85,8 +80,6 @@ fun ExploreScreen(
     onSearchQueryChange: (String) -> Unit,
     onClearSearch: () -> Unit,
     onCategoryClick: (String) -> Unit,
-    onRecentSearchClick: (String) -> Unit,
-    onClearRecentSearches: () -> Unit,
     onPlaySongFromList: (songs: List<Song>, index: Int, contextTitle: String) -> Unit,
     onOpenMenu: (Song) -> Unit,
     onOpenArtist: (artistName: String, imageUrl: String) -> Unit,
@@ -99,7 +92,6 @@ fun ExploreScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(EvaBackground)
             .statusBarsPadding()
     ) {
         // Header + Search Bar
@@ -142,10 +134,10 @@ fun ExploreScreen(
                 },
                 shape = RoundedCornerShape(28.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = EvaSurface,
-                    unfocusedContainerColor = EvaSurface,
+                    focusedContainerColor = EvaGlassFill,
+                    unfocusedContainerColor = EvaGlassFill,
                     focusedBorderColor = EvaPinkRed,
-                    unfocusedBorderColor = EvaOutline,
+                    unfocusedBorderColor = EvaGlassOutline,
                     focusedTextColor = EvaTextPrimary,
                     unfocusedTextColor = EvaTextPrimary
                 ),
@@ -170,9 +162,7 @@ fun ExploreScreen(
                             if (isSelected) {
                                 Modifier.background(EvaAccentGradient, CircleShape)
                             } else {
-                                Modifier
-                                    .background(EvaSurfaceElevated, CircleShape)
-                                    .border(1.dp, EvaOutline, CircleShape)
+                                Modifier.glass(CircleShape)
                             }
                         )
                         .clickable { onCategoryClick(category) }
@@ -189,66 +179,14 @@ fun ExploreScreen(
             }
         }
 
-        // Body: either Search Results or Recent Searches + Numbered Trending List
+        // Body: either Search Results or the Numbered Trending List
         LazyColumn(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth(),
             contentPadding = PaddingValues(bottom = 16.dp)
         ) {
-            if (!isSearching && recentSearches.isNotEmpty()) {
-                item {
-                    Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                text = stringResource(R.string.recent_searches),
-                                style = MaterialTheme.typography.titleMedium.copy(color = EvaTextPrimary)
-                            )
-                            TextButton(onClick = onClearRecentSearches) {
-                                Text(
-                                    text = stringResource(R.string.clear),
-                                    style = MaterialTheme.typography.labelLarge.copy(color = EvaOrange)
-                                )
-                            }
-                        }
-                        Spacer(modifier = Modifier.height(4.dp))
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            recentSearches.forEach { query ->
-                                Row(
-                                    modifier = Modifier
-                                        .clip(CircleShape)
-                                        .background(EvaSurface)
-                                        .border(1.dp, EvaOutline, CircleShape)
-                                        .clickable { onRecentSearchClick(query) }
-                                        .padding(horizontal = 12.dp, vertical = 7.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Filled.History,
-                                        contentDescription = null,
-                                        tint = EvaTextMuted,
-                                        modifier = Modifier.size(15.dp)
-                                    )
-                                    Spacer(modifier = Modifier.size(6.dp))
-                                    Text(
-                                        text = query,
-                                        style = MaterialTheme.typography.bodyMedium.copy(color = EvaTextSecondary)
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            // Monetag ad - recent searches ke niche
+            // Monetag ad
             if (!isSearching) {
                 item {
                     MonetagAd(

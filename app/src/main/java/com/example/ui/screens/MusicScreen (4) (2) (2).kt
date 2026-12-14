@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.components.glass
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -356,8 +357,10 @@ fun MusicScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp)
-                    .padding(bottom = 8.dp)
+                    .padding(horizontal = 12.dp)
+                    .padding(bottom = 4.dp)
+                    .glass(RoundedCornerShape(24.dp))
+                    .padding(horizontal = 6.dp, vertical = 4.dp)
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -1037,7 +1040,10 @@ private fun LanguageChip(label: String, selected: Boolean, onClick: () -> Unit) 
     Box(
         modifier = Modifier
             .clip(androidx.compose.foundation.shape.CircleShape)
-            .background(if (selected) EvaPinkRed else Color.White.copy(alpha = 0.14f))
+            .then(
+                if (selected) Modifier.background(EvaPinkRed)
+                else Modifier.glass(androidx.compose.foundation.shape.CircleShape)
+            )
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 7.dp)
     ) {
