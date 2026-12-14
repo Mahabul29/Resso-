@@ -30,8 +30,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -172,6 +174,7 @@ fun EvaMusicApp(
     val isMusicTab = currentDestination?.hasRoute<EvaRoute.MusicTab>() == true
     val isExploreTab = currentDestination?.hasRoute<EvaRoute.ExploreTab>() == true
     val isMeTab = currentDestination?.hasRoute<EvaRoute.MeTab>() == true
+    val isSettingsTab = currentDestination?.hasRoute<EvaRoute.Settings>() == true
 
     val authUser by viewModel.authUser.collectAsStateWithLifecycle()
     val feedState by viewModel.feedState.collectAsStateWithLifecycle()
@@ -257,9 +260,11 @@ fun EvaMusicApp(
                     isMusicSelected = isMusicTab,
                     isExploreSelected = isExploreTab,
                     isMeSelected = isMeTab,
+                    isSettingsSelected = isSettingsTab,
                     onSelectMusic = { navigateToTab(EvaRoute.MusicTab) },
                     onSelectExplore = { navigateToTab(EvaRoute.ExploreTab) },
-                    onSelectMe = { navigateToTab(EvaRoute.MeTab) }
+                    onSelectMe = { navigateToTab(EvaRoute.MeTab) },
+                    onSelectSettings = { navigateToTab(EvaRoute.Settings) }
                 )
             }
         }
@@ -416,7 +421,7 @@ fun EvaMusicApp(
                                 viewModel.wipeLocalDataAfterAccountDelete {
                                     viewModel.showMessage(context.getString(R.string.account_deleted))
                                     onFinished(true)
-                                    navController.popBackStack(EvaRoute.MeTab, inclusive = false)
+                                    navigateToTab(EvaRoute.MeTab)
                                 }
                             } else {
                                 viewModel.showMessage(context.getString(R.string.account_delete_failed))
@@ -580,9 +585,11 @@ private fun EvaBottomBar(
     isMusicSelected: Boolean,
     isExploreSelected: Boolean,
     isMeSelected: Boolean,
+    isSettingsSelected: Boolean,
     onSelectMusic: () -> Unit,
     onSelectExplore: () -> Unit,
-    onSelectMe: () -> Unit
+    onSelectMe: () -> Unit,
+    onSelectSettings: () -> Unit
 ) {
     Row(
         modifier = Modifier
@@ -615,6 +622,14 @@ private fun EvaBottomBar(
             selected = isMeSelected,
             testTag = "bottom_tab_me",
             onClick = onSelectMe,
+            modifier = Modifier.weight(1f)
+        )
+        BottomNavTab(
+            label = stringResource(R.string.nav_settings),
+            icon = if (isSettingsSelected) Icons.Filled.Settings else Icons.Outlined.Settings,
+            selected = isSettingsSelected,
+            testTag = "bottom_tab_settings",
+            onClick = onSelectSettings,
             modifier = Modifier.weight(1f)
         )
     }

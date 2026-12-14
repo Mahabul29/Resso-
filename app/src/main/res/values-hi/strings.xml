@@ -4,6 +4,7 @@
     <string name="nav_music">म्यूज़िक</string>
     <string name="nav_explore">एक्सप्लोर</string>
     <string name="nav_me">मैं</string>
+    <string name="nav_settings">सेटिंग्स</string>
     <string name="context_daily_mix">आपका डेली मिक्स</string>
     <string name="context_trending">अभी ट्रेंडिंग</string>
     <string name="context_liked_songs">पसंदीदा गाने</string>
