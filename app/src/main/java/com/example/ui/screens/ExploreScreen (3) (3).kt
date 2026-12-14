@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.glassPageBackground
+import com.example.ui.theme.glass
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -99,7 +101,7 @@ fun ExploreScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(EvaBackground)
+            .glassPageBackground()
             .statusBarsPadding()
     ) {
         // Header + Search Bar
@@ -142,10 +144,10 @@ fun ExploreScreen(
                 },
                 shape = RoundedCornerShape(28.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = EvaSurface,
-                    unfocusedContainerColor = EvaSurface,
-                    focusedBorderColor = EvaPinkRed,
-                    unfocusedBorderColor = EvaOutline,
+                    focusedContainerColor = Color.White.copy(alpha = 0.12f),
+                    unfocusedContainerColor = Color.White.copy(alpha = 0.08f),
+                    focusedBorderColor = Color.White.copy(alpha = 0.45f),
+                    unfocusedBorderColor = Color.White.copy(alpha = 0.22f),
                     focusedTextColor = EvaTextPrimary,
                     unfocusedTextColor = EvaTextPrimary
                 ),
@@ -170,9 +172,7 @@ fun ExploreScreen(
                             if (isSelected) {
                                 Modifier.background(EvaAccentGradient, CircleShape)
                             } else {
-                                Modifier
-                                    .background(EvaSurfaceElevated, CircleShape)
-                                    .border(1.dp, EvaOutline, CircleShape)
+                                Modifier.glass(CircleShape)
                             }
                         )
                         .clickable { onCategoryClick(category) }
@@ -196,58 +196,6 @@ fun ExploreScreen(
                 .fillMaxWidth(),
             contentPadding = PaddingValues(bottom = 16.dp)
         ) {
-            if (!isSearching && recentSearches.isNotEmpty()) {
-                item {
-                    Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                text = stringResource(R.string.recent_searches),
-                                style = MaterialTheme.typography.titleMedium.copy(color = EvaTextPrimary)
-                            )
-                            TextButton(onClick = onClearRecentSearches) {
-                                Text(
-                                    text = stringResource(R.string.clear),
-                                    style = MaterialTheme.typography.labelLarge.copy(color = EvaOrange)
-                                )
-                            }
-                        }
-                        Spacer(modifier = Modifier.height(4.dp))
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            recentSearches.forEach { query ->
-                                Row(
-                                    modifier = Modifier
-                                        .clip(CircleShape)
-                                        .background(EvaSurface)
-                                        .border(1.dp, EvaOutline, CircleShape)
-                                        .clickable { onRecentSearchClick(query) }
-                                        .padding(horizontal = 12.dp, vertical = 7.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Filled.History,
-                                        contentDescription = null,
-                                        tint = EvaTextMuted,
-                                        modifier = Modifier.size(15.dp)
-                                    )
-                                    Spacer(modifier = Modifier.size(6.dp))
-                                    Text(
-                                        text = query,
-                                        style = MaterialTheme.typography.bodyMedium.copy(color = EvaTextSecondary)
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
             // Monetag ad - recent searches ke niche
             if (!isSearching) {
                 item {
@@ -439,9 +387,7 @@ private fun ArtistResultCard(
         Box(
             modifier = Modifier
                 .size(84.dp)
-                .clip(CircleShape)
-                .background(EvaSurfaceElevated)
-                .border(1.dp, EvaOutline, CircleShape),
+                .glass(CircleShape),
             contentAlignment = Alignment.Center
         ) {
             Text(

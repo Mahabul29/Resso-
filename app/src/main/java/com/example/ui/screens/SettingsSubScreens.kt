@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.glassPageBackground
+import com.example.ui.theme.glass
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -97,7 +99,7 @@ fun MusicLanguageScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(EvaBackground)
+            .glassPageBackground()
     ) {
         SettingsTopBar(title = stringResource(R.string.music_language), onBack = onBack)
 
@@ -117,8 +119,7 @@ fun MusicLanguageScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(EvaSurface)
+                        .glass(RoundedCornerShape(14.dp))
                         .border(
                             width = 1.dp,
                             color = if (isSelected) EvaPinkRed else EvaOutline,
@@ -213,7 +214,7 @@ fun AddArtistScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(EvaBackground)
+            .glassPageBackground()
     ) {
         SettingsTopBar(title = stringResource(R.string.add_artist), onBack = onBack)
 
@@ -356,7 +357,7 @@ fun EqualizerScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(EvaBackground)
+            .glassPageBackground()
     ) {
         SettingsTopBar(title = stringResource(R.string.equalizer), onBack = onBack)
 
@@ -451,8 +452,7 @@ fun EqualizerScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp)
-                    .clip(RoundedCornerShape(18.dp))
-                    .background(EvaSurface)
+                    .glass(RoundedCornerShape(18.dp))
                     .padding(horizontal = 16.dp, vertical = 12.dp)
                     .alpha(if (settings.enabled) 1f else 0.5f)
             ) {
@@ -506,7 +506,7 @@ private fun EqChip(label: String, selected: Boolean, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .clip(CircleShape)
-            .background(if (selected) EvaPinkRed else EvaSurface)
+            .background(if (selected) EvaPinkRed else Color.White.copy(alpha = 0.10f))
             .border(1.dp, if (selected) EvaPinkRed else EvaOutline, CircleShape)
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 8.dp)

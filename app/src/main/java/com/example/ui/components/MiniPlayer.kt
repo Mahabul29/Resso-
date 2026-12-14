@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.glass
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -55,9 +56,7 @@ fun MiniPlayer(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 10.dp, vertical = 4.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .background(EvaSurface)
-            .border(1.dp, EvaOutline, RoundedCornerShape(14.dp))
+            .glass(RoundedCornerShape(14.dp))
             .clickable(onClick = onClick)
             .testTag("mini_player")
     ) {

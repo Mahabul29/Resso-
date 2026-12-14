@@ -244,6 +244,7 @@ fun EvaMusicApp(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(EvaBackground)
+                    .background(Color.White.copy(alpha = 0.07f))
             ) {
                 if (!isMusicTab && currentSong != null) {
                     MiniPlayer(
@@ -598,7 +599,6 @@ private fun EvaBottomBar(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(EvaBackground)
             .navigationBarsPadding()
             .height(58.dp),
         horizontalArrangement = Arrangement.SpaceEvenly,

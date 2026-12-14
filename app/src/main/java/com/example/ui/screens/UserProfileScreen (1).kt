@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.glassPageBackground
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -88,7 +89,7 @@ fun UserProfileScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(EvaBackground)
+            .glassPageBackground()
     ) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),

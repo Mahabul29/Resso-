@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.glassPageBackground
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -125,7 +126,7 @@ fun SettingsScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(EvaBackground)
+            .glassPageBackground()
     ) {
         SettingsTopBar(title = stringResource(R.string.settings_title), onBack = onBack)
 
