@@ -383,7 +383,7 @@ fun MusicScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Filled.Reply,
-                            contentDescription = "Share Resso",
+                            contentDescription = "Share VK Music",
                             tint = Color.White,
                             modifier = Modifier
                                 .size(26.dp)

@@ -21,7 +21,7 @@ object SongDownloader {
         fun request(): DownloadManager.Request =
             DownloadManager.Request(Uri.parse(url))
                 .setTitle("${song.title} - ${song.artist}")
-                .setDescription("Resso • $kbps kbps")
+                .setDescription("VK Music • $kbps kbps")
                 .setMimeType("audio/mp4")
                 .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
 
@@ -47,6 +47,6 @@ object SongDownloader {
     private fun buildFileName(song: Song, kbps: Int): String {
         val raw = "${song.title} - ${song.firstArtist} ($kbps kbps)"
         val safe = raw.replace(Regex("[\\\\/:*?\"<>|]"), "").replace(Regex("\\s+"), " ").trim().take(100)
-        return "${safe.ifBlank { "Resso song" }}.m4a"
+        return "${safe.ifBlank { "VK Music song" }}.m4a"
     }
 }

@@ -8,7 +8,7 @@ import kotlin.random.Random
 object AppConstants {
     // Update this single constant with your Play Store or website link
     const val APP_LINK = "https://play.google.com/store/apps/details?id=com.aistudio.evamusic.rkmpzq"
-    const val SHARE_MESSAGE = "Listen to unlimited music on Resso \uD83C\uDFA7 $APP_LINK"
+    const val SHARE_MESSAGE = "Listen to unlimited music on VK Music \uD83C\uDFA7 $APP_LINK"
 
     // ---- Monetag ads ----
     // Ads WebView me load hote hain (native Android app me service worker sw.js kaam nahi karta).
