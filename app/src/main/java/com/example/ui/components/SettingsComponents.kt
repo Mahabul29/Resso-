@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.glass
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -51,7 +52,6 @@ fun SettingsTopBar(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .background(EvaBackground)
             .statusBarsPadding()
             .padding(horizontal = 4.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -163,8 +163,7 @@ fun SettingsCard(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
-            .clip(RoundedCornerShape(18.dp))
-            .background(EvaSurface)
+            .glass(RoundedCornerShape(18.dp))
     ) {
         content()
     }
@@ -173,7 +172,7 @@ fun SettingsCard(
 @Composable
 fun SettingsDivider() {
     androidx.compose.material3.HorizontalDivider(
-        color = EvaOutline,
+        color = Color.White.copy(alpha = 0.12f),
         modifier = Modifier.padding(start = 74.dp)
     )
 }

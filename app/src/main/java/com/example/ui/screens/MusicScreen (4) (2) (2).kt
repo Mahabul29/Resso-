@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.glass
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -753,8 +754,7 @@ private fun SongFeedPage(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .padding(10.dp)
-                    .clip(RoundedCornerShape(50))
-                    .background(Color(0x990E0C13))
+                    .glass(RoundedCornerShape(50), strength = 1.6f)
                     .clickable { lyricsChoice = !showLyrics }
                     .padding(horizontal = 14.dp, vertical = 6.dp)
                     .testTag("music_lyrics_toggle")
@@ -814,8 +814,7 @@ private fun InlineLyricsPanel(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .clip(RoundedCornerShape(18.dp))
-            .background(Color(0xE60E0C13))
+            .glass(RoundedCornerShape(18.dp), strength = 1.4f)
     ) {
         LyricsList(lyrics = lyrics, positionMs = positionMs, onSeekTo = onSeekTo)
     }
@@ -1036,8 +1035,15 @@ private fun LanguageChipsRow(
 private fun LanguageChip(label: String, selected: Boolean, onClick: () -> Unit) {
     Box(
         modifier = Modifier
-            .clip(androidx.compose.foundation.shape.CircleShape)
-            .background(if (selected) EvaPinkRed else Color.White.copy(alpha = 0.14f))
+            .then(
+                if (selected) {
+                    Modifier
+                        .clip(androidx.compose.foundation.shape.CircleShape)
+                        .background(EvaPinkRed)
+                } else {
+                    Modifier.glass(androidx.compose.foundation.shape.CircleShape)
+                }
+            )
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 7.dp)
     ) {
