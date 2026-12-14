@@ -1,0 +1,45 @@
+--- a/app/src/main/java/com/example/data/repository/MusicRepository (5) (2) (1).kt
++++ b/app/src/main/java/com/example/data/repository/MusicRepository (5) (2) (1).kt
+@@
+ import com.example.data.remote.JioSaavnApi
+ import com.example.data.remote.JioSaavnParser
++import com.example.data.remote.RemoteApiConfig
+ import com.example.util.AppConstants
+@@
+ import okhttp3.OkHttpClient
++import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+ import okhttp3.logging.HttpLoggingInterceptor
+@@
+         val client = OkHttpClient.Builder()
+             .connectTimeout(15, TimeUnit.SECONDS)
+             .readTimeout(20, TimeUnit.SECONDS)
++            .addInterceptor { chain ->
++                val request = chain.request()
++                val remoteBase = RemoteApiConfig
++                    .currentBaseUrl(appContext)
++                    .toHttpUrlOrNull()
++
++                if (remoteBase == null) {
++                    chain.proceed(request)
++                } else {
++                    val originalUrl = request.url
++                    val basePath = remoteBase.encodedPath.trimEnd('/')
++                    val newPath = basePath + originalUrl.encodedPath
++
++                    val newUrl = originalUrl.newBuilder()
++                        .scheme(remoteBase.scheme)
++                        .host(remoteBase.host)
++                        .port(remoteBase.port)
++                        .encodedPath(newPath)
++                        .build()
++
++                    chain.proceed(
++                        request.newBuilder()
++                            .url(newUrl)
++                            .build()
++                    )
++                }
++            }
+             .addInterceptor(logging)
+             .build()
+             
