@@ -174,8 +174,10 @@ fun SongListRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 4.dp)
+            .glass(RoundedCornerShape(16.dp))
             .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .padding(start = 10.dp, end = 2.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (rankNumber != null) {
@@ -309,9 +311,9 @@ fun PlayShuffleActionRow(
         OutlinedButton(
             onClick = onShuffleClick,
             shape = CircleShape,
-            border = BorderStroke(1.dp, EvaOutline),
+            border = BorderStroke(1.dp, EvaGlassOutline),
             colors = ButtonDefaults.outlinedButtonColors(
-                containerColor = EvaSurfaceElevated,
+                containerColor = EvaGlassFill,
                 contentColor = EvaTextPrimary
             ),
             modifier = Modifier

@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import com.example.ui.components.EvaGlassOutline
+import com.example.ui.components.EvaGlassFill
+import com.example.ui.components.glass
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -68,11 +71,9 @@ import com.example.data.model.EqSettings
 import com.example.player.EqualizerManager
 import com.example.ui.components.FollowChip
 import com.example.ui.components.SettingsTopBar
-import com.example.ui.theme.EvaBackground
 import com.example.ui.theme.EvaOrange
 import com.example.ui.theme.EvaOutline
 import com.example.ui.theme.EvaPinkRed
-import com.example.ui.theme.EvaSurface
 import com.example.ui.theme.EvaSurfaceElevated
 import com.example.ui.theme.EvaTextMuted
 import com.example.ui.theme.EvaTextPrimary
@@ -97,7 +98,6 @@ fun MusicLanguageScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(EvaBackground)
     ) {
         SettingsTopBar(title = stringResource(R.string.music_language), onBack = onBack)
 
@@ -118,10 +118,10 @@ fun MusicLanguageScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(14.dp))
-                        .background(EvaSurface)
+                        .background(EvaGlassFill)
                         .border(
                             width = 1.dp,
-                            color = if (isSelected) EvaPinkRed else EvaOutline,
+                            color = if (isSelected) EvaPinkRed else EvaGlassOutline,
                             shape = RoundedCornerShape(14.dp)
                         )
                         .clickable {
@@ -213,7 +213,6 @@ fun AddArtistScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(EvaBackground)
     ) {
         SettingsTopBar(title = stringResource(R.string.add_artist), onBack = onBack)
 
@@ -239,8 +238,8 @@ fun AddArtistScreen(
             },
             shape = RoundedCornerShape(28.dp),
             colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = EvaSurface,
-                unfocusedContainerColor = EvaSurface,
+                focusedContainerColor = EvaGlassFill,
+                unfocusedContainerColor = EvaGlassFill,
                 focusedBorderColor = EvaPinkRed,
                 unfocusedBorderColor = EvaOutline,
                 focusedTextColor = EvaTextPrimary,
@@ -356,7 +355,6 @@ fun EqualizerScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(EvaBackground)
     ) {
         SettingsTopBar(title = stringResource(R.string.equalizer), onBack = onBack)
 
@@ -451,8 +449,7 @@ fun EqualizerScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp)
-                    .clip(RoundedCornerShape(18.dp))
-                    .background(EvaSurface)
+                    .glass(RoundedCornerShape(18.dp))
                     .padding(horizontal = 16.dp, vertical = 12.dp)
                     .alpha(if (settings.enabled) 1f else 0.5f)
             ) {
@@ -506,7 +503,7 @@ private fun EqChip(label: String, selected: Boolean, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .clip(CircleShape)
-            .background(if (selected) EvaPinkRed else EvaSurface)
+            .background(if (selected) EvaPinkRed else EvaGlassFill)
             .border(1.dp, if (selected) EvaPinkRed else EvaOutline, CircleShape)
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 8.dp)

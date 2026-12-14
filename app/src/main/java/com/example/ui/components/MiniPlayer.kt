@@ -1,7 +1,6 @@
 package com.example.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,7 +22,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
@@ -31,7 +29,6 @@ import androidx.compose.ui.unit.dp
 import com.example.data.model.Song
 import com.example.ui.theme.EvaAccentGradient
 import com.example.ui.theme.EvaOutline
-import com.example.ui.theme.EvaSurface
 import com.example.ui.theme.EvaTextPrimary
 import com.example.ui.theme.EvaTextSecondary
 
@@ -55,9 +52,7 @@ fun MiniPlayer(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 10.dp, vertical = 4.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .background(EvaSurface)
-            .border(1.dp, EvaOutline, RoundedCornerShape(14.dp))
+            .glass(RoundedCornerShape(14.dp))
             .clickable(onClick = onClick)
             .testTag("mini_player")
     ) {

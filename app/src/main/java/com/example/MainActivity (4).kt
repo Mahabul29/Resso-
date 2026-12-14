@@ -1,5 +1,9 @@
 package com.example
 
+import com.example.ui.components.glassPageBackground
+import com.example.ui.components.glass
+import com.example.ui.theme.EvaTextPrimary
+import androidx.compose.foundation.shape.RoundedCornerShape
 import android.Manifest
 import android.content.pm.PackageManager
 import android.graphics.Color as AndroidColor
@@ -11,7 +15,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -34,7 +37,6 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -86,9 +88,7 @@ import com.example.ui.screens.MusicLanguageScreen
 import com.example.ui.screens.SettingsScreen
 import com.example.ui.screens.MeScreen
 import com.example.ui.screens.MusicScreen
-import com.example.ui.theme.EvaBackground
 import com.example.ui.theme.EvaMusicTheme
-import com.example.ui.theme.EvaOutline
 import com.example.ui.theme.EvaTextMuted
 import com.example.ui.viewmodel.EvaMusicViewModel
 import com.example.util.AppLanguage
@@ -182,7 +182,6 @@ fun EvaMusicApp(
     val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
     val selectedCategory by viewModel.selectedCategory.collectAsStateWithLifecycle()
     val searchResultsState by viewModel.searchResultsState.collectAsStateWithLifecycle()
-    val recentSearches by viewModel.recentSearches.collectAsStateWithLifecycle()
     val artistSongsState by viewModel.artistSongsState.collectAsStateWithLifecycle()
     val exploreArtists by viewModel.exploreArtists.collectAsStateWithLifecycle()
     val exploreUsers by viewModel.exploreUsers.collectAsStateWithLifecycle()
@@ -235,16 +234,15 @@ fun EvaMusicApp(
     }
 
     Scaffold(
-        modifier = Modifier.fillMaxSize(),
-        containerColor = EvaBackground,
+        modifier = Modifier
+            .fillMaxSize()
+            .glassPageBackground(),
+        containerColor = Color.Transparent,
+        contentColor = EvaTextPrimary,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         bottomBar = {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(EvaBackground)
-            ) {
+            Column(modifier = Modifier.fillMaxWidth()) {
                 if (!isMusicTab && currentSong != null) {
                     MiniPlayer(
                         song = currentSong!!,
@@ -255,8 +253,6 @@ fun EvaMusicApp(
                         onClick = { navigateToTab(EvaRoute.MusicTab) }
                     )
                 }
-
-                HorizontalDivider(color = EvaOutline.copy(alpha = 0.65f))
 
                 EvaBottomBar(
                     isMusicSelected = isMusicTab,
@@ -330,7 +326,6 @@ fun EvaMusicApp(
                 ExploreScreen(
                     searchQuery = searchQuery,
                     selectedCategory = selectedCategory,
-                    recentSearches = recentSearches,
                     trendingState = trendingState,
                     searchResultsState = searchResultsState,
                     artistResults = exploreArtists,
@@ -339,8 +334,6 @@ fun EvaMusicApp(
                     onSearchQueryChange = { viewModel.onSearchQueryChanged(it) },
                     onClearSearch = { viewModel.clearSearch() },
                     onCategoryClick = { viewModel.onCategorySelected(it) },
-                    onRecentSearchClick = { viewModel.onRecentSearchSelected(it) },
-                    onClearRecentSearches = { viewModel.clearRecentSearches() },
                     onPlaySongFromList = { list, index, _ ->
                         list.getOrNull(index)?.let { viewModel.playSongWithRelated(it) }
                         navigateToTab(EvaRoute.MusicTab)
@@ -384,7 +377,6 @@ fun EvaMusicApp(
                     },
                     onOpenMenu = { song -> menuTargetSong = song },
                     onAuthMessage = { msg -> viewModel.showMessage(msg) },
-                    onOpenSettings = { navController.navigate(EvaRoute.Settings) },
                     username = username
                 )
             }
@@ -598,8 +590,9 @@ private fun EvaBottomBar(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(EvaBackground)
             .navigationBarsPadding()
+            .padding(horizontal = 12.dp, vertical = 6.dp)
+            .glass(RoundedCornerShape(24.dp))
             .height(58.dp),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically

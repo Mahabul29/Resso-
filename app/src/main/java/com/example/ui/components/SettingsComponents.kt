@@ -32,11 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
-import com.example.ui.theme.EvaBackground
 import com.example.ui.theme.EvaOrange
-import com.example.ui.theme.EvaOutline
-import com.example.ui.theme.EvaSurface
-import com.example.ui.theme.EvaSurfaceElevated
 import com.example.ui.theme.EvaTextMuted
 import com.example.ui.theme.EvaTextPrimary
 import com.example.ui.theme.EvaTextSecondary
@@ -51,7 +47,6 @@ fun SettingsTopBar(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .background(EvaBackground)
             .statusBarsPadding()
             .padding(horizontal = 4.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -110,7 +105,7 @@ fun SettingsRow(
             modifier = Modifier
                 .size(40.dp)
                 .clip(CircleShape)
-                .background(EvaSurfaceElevated),
+                .background(EvaGlassFill),
             contentAlignment = Alignment.Center
         ) {
             Icon(
@@ -163,8 +158,7 @@ fun SettingsCard(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
-            .clip(RoundedCornerShape(18.dp))
-            .background(EvaSurface)
+            .glass(RoundedCornerShape(18.dp))
     ) {
         content()
     }
@@ -173,7 +167,7 @@ fun SettingsCard(
 @Composable
 fun SettingsDivider() {
     androidx.compose.material3.HorizontalDivider(
-        color = EvaOutline,
+        color = EvaGlassOutline,
         modifier = Modifier.padding(start = 74.dp)
     )
 }

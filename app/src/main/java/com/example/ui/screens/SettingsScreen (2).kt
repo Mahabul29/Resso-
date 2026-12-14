@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.components.EvaGlassFill
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -67,7 +68,6 @@ import com.example.ui.components.SettingsRow
 import com.example.ui.components.SettingsSectionTitle
 import com.example.ui.components.SettingsTopBar
 import com.example.ui.theme.EvaAccentDiagonalGradient
-import com.example.ui.theme.EvaBackground
 import com.example.ui.theme.EvaOrange
 import com.example.ui.theme.EvaOutline
 import com.example.ui.theme.EvaPinkRed
@@ -125,7 +125,6 @@ fun SettingsScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(EvaBackground)
     ) {
         SettingsTopBar(title = stringResource(R.string.settings_title), onBack = onBack)
 
@@ -148,7 +147,7 @@ fun SettingsScreen(
                             modifier = Modifier
                                 .size(56.dp)
                                 .clip(CircleShape)
-                                .background(EvaBackground)
+                                .background(EvaGlassFill)
                                 .border(2.dp, EvaAccentDiagonalGradient, CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
