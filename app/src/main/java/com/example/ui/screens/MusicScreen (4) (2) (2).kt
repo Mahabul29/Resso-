@@ -478,50 +478,73 @@ fun MusicScreen(
         }
 
         // Soft pulsing light on the left and right edges while music plays
-        SideGlow(isPlaying = isPlaying, modifier = Modifier.fillMaxSize())
+        DiscoLights(songId = activeSong.id, isPlaying = isPlaying, modifier = Modifier.fillMaxSize())
     }
 }
 
-/** Edge lighting: fades in while music plays, pulses gently, fades out on pause. */
+/**
+ * Disco lights: coloured spotlights in the four corners that flash one after another on the beat.
+ * Each song gets its own colours and tempo (worked out from the song id), so every track looks
+ * different. They fade in while music plays and fade out on pause.
+ */
 @Composable
-private fun SideGlow(isPlaying: Boolean, modifier: Modifier = Modifier) {
+private fun DiscoLights(songId: String, isPlaying: Boolean, modifier: Modifier = Modifier) {
     val level by animateFloatAsState(
         targetValue = if (isPlaying) 1f else 0f,
         animationSpec = tween(durationMillis = 700),
-        label = "sideGlowLevel"
+        label = "discoLevel"
     )
     // Nothing is drawn (and no animation runs) while paused.
     if (level <= 0.01f) return
 
-    val pulse by rememberInfiniteTransition(label = "sideGlowPulse").animateFloat(
-        initialValue = 0.45f,
-        targetValue = 1f,
+    val seed = remember(songId) { songId.hashCode().toLong() and 0x7fffffffL }
+    val bpm = remember(seed) { 92 + (seed % 61).toInt() }          // 92..152 beats per minute
+    val baseHue = remember(seed) { (seed * 37 % 360).toFloat() }
+    val colors = remember(baseHue) {
+        listOf(
+            Color.hsv(baseHue, 0.85f, 1f),
+            Color.hsv((baseHue + 90f) % 360f, 0.85f, 1f),
+            Color.hsv((baseHue + 180f) % 360f, 0.85f, 1f),
+            Color.hsv((baseHue + 270f) % 360f, 0.85f, 1f)
+        )
+    }
+    val barMs = (60_000f / bpm * 4f).toInt()
+
+    val bar by rememberInfiniteTransition(label = "discoBar").animateFloat(
+        initialValue = 0f,
+        targetValue = 4f,
         animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 1500, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse
+            animation = tween(durationMillis = barMs, easing = androidx.compose.animation.core.LinearEasing),
+            repeatMode = RepeatMode.Restart
         ),
-        label = "sideGlowPulseValue"
+        label = "discoBeat"
     )
+
     Canvas(modifier = modifier) {
-        val glowWidth = size.width * 0.16f
-        val alpha = 0.6f * level * pulse
-        drawRect(
-            brush = Brush.horizontalGradient(
-                colors = listOf(EvaPinkRed.copy(alpha = alpha), Color.Transparent),
-                startX = 0f,
-                endX = glowWidth
-            ),
-            size = Size(glowWidth, size.height)
+        val w = size.width
+        val h = size.height
+        val radius = w * 0.75f
+        val centers = listOf(
+            Offset(0f, h * 0.12f),      // top left
+            Offset(w, h * 0.12f),       // top right
+            Offset(w, h * 0.78f),       // bottom right
+            Offset(0f, h * 0.78f)       // bottom left
         )
-        drawRect(
-            brush = Brush.horizontalGradient(
-                colors = listOf(Color.Transparent, EvaOrange.copy(alpha = alpha)),
-                startX = size.width - glowWidth,
-                endX = size.width
-            ),
-            topLeft = Offset(size.width - glowWidth, 0f),
-            size = Size(glowWidth, size.height)
-        )
+        centers.forEachIndexed { i, center ->
+            // Distance (in beats) since this light's own beat; it flashes and then fades out.
+            val since = ((bar - i) % 4f + 4f) % 4f
+            val flash = (1f - since / 1.3f).coerceIn(0f, 1f)
+            val intensity = 0.14f + 0.62f * flash * flash
+            drawCircle(
+                brush = Brush.radialGradient(
+                    colors = listOf(colors[i].copy(alpha = intensity * level), Color.Transparent),
+                    center = center,
+                    radius = radius
+                ),
+                radius = radius,
+                center = center
+            )
+        }
     }
 }
 

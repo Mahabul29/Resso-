@@ -69,3 +69,6 @@ fun Modifier.glassPageBackground(): Modifier = this
             center = Offset(size.width * 0.2f, size.height * 0.98f)
         )
     }
+
+/** Translucent tint for bottom sheets and dialogs so the page behind shows through softly. */
+val EvaGlassSheet = androidx.compose.ui.graphics.Color(0xD91E1A2B)

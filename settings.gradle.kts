@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Resso"
+rootProject.name = "VKMusic"
 
 include(":app")

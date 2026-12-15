@@ -26,9 +26,9 @@ object SongDownloader {
                 .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
 
         return try {
-            // Public Music/Resso folder (no permission needed on Android 10+).
+            // Public Music/VK Music folder (no permission needed on Android 10+).
             manager.enqueue(
-                request().setDestinationInExternalPublicDir(Environment.DIRECTORY_MUSIC, "Resso/$name")
+                request().setDestinationInExternalPublicDir(Environment.DIRECTORY_MUSIC, "VK Music/$name")
             )
             true
         } catch (_: Exception) {

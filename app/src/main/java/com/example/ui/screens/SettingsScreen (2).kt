@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.EvaGlassSheet
 import com.example.ui.theme.glassPageBackground
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -380,7 +381,7 @@ fun SettingsScreen(
     if (showAbout) {
         AlertDialog(
             onDismissRequest = { showAbout = false },
-            containerColor = EvaSurface,
+            containerColor = EvaGlassSheet,
             titleContentColor = EvaTextPrimary,
             textContentColor = EvaTextSecondary,
             title = { Text(stringResource(R.string.about_title)) },
@@ -438,7 +439,7 @@ private fun EditProfileDialog(
     )
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = EvaSurface,
+        containerColor = EvaGlassSheet,
         titleContentColor = EvaTextPrimary,
         textContentColor = EvaTextPrimary,
         title = { Text(stringResource(R.string.edit_profile_title)) },
@@ -504,7 +505,7 @@ private fun AudioQualityDialog(
     )
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = EvaSurface,
+        containerColor = EvaGlassSheet,
         titleContentColor = EvaTextPrimary,
         title = { Text(stringResource(R.string.audio_quality)) },
         text = {
@@ -560,7 +561,7 @@ private fun AppLanguageDialog(
     )
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = EvaSurface,
+        containerColor = EvaGlassSheet,
         titleContentColor = EvaTextPrimary,
         title = { Text(stringResource(R.string.app_language)) },
         text = {
@@ -608,7 +609,7 @@ private fun SleepTimerDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = EvaSurface,
+        containerColor = EvaGlassSheet,
         titleContentColor = EvaTextPrimary,
         title = { Text(stringResource(R.string.sleep_timer)) },
         text = {
@@ -665,7 +666,7 @@ private fun AccountDialog(
     if (!confirming) {
         AlertDialog(
             onDismissRequest = onDismiss,
-            containerColor = EvaSurface,
+            containerColor = EvaGlassSheet,
             titleContentColor = EvaTextPrimary,
             title = { Text(stringResource(R.string.account_settings)) },
             text = {
@@ -702,7 +703,7 @@ private fun AccountDialog(
     } else {
         AlertDialog(
             onDismissRequest = { if (!working) confirming = false },
-            containerColor = EvaSurface,
+            containerColor = EvaGlassSheet,
             titleContentColor = EvaTextPrimary,
             textContentColor = EvaTextSecondary,
             title = { Text(stringResource(R.string.delete_account)) },

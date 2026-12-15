@@ -57,7 +57,8 @@ object AppConstants {
         MusicLanguage("Kannada", "ಕನ್ನಡ"),
         MusicLanguage("Malayalam", "മലയാളം"),
         MusicLanguage("Odia", "ଓଡ଼ିଆ"),
-        MusicLanguage("Urdu", "اردو")
+        MusicLanguage("Urdu", "اردو"),
+        MusicLanguage("Japanese", "日本語")
     )
 
     /** Search queries built from the languages the listener picked. */
@@ -134,7 +135,11 @@ object AppConstants {
         "Tamil" to listOf("Anirudh Ravichander", "A.R. Rahman Tamil", "Sid Sriram Tamil", "Yuvan Shankar Raja"),
         "Telugu" to listOf("Sid Sriram Telugu", "Devi Sri Prasad", "Thaman S", "Anirudh Telugu"),
         "Bhojpuri" to listOf("Pawan Singh", "Khesari Lal Yadav", "Dinesh Lal Yadav", "Arvind Akela Kallu"),
-        "Haryanvi" to listOf("Sapna Choudhary", "Renuka Panwar", "Masoom Sharma", "Diler Kharkiya")
+        "Haryanvi" to listOf("Sapna Choudhary", "Renuka Panwar", "Masoom Sharma", "Diler Kharkiya"),
+        "Japanese" to listOf(
+            "YOASOBI", "Kenshi Yonezu", "Ado", "Fujii Kaze", "Official HIGE DANdism", "LiSA",
+            "Aimer", "King Gnu", "Eve", "Vaundy", "Utada Hikaru", "RADWIMPS", "Anime openings"
+        )
     )
 
     /**
@@ -182,7 +187,7 @@ fun shareApp(context: Context) {
     val apkUri = try {
         val source = java.io.File(context.applicationInfo.sourceDir)
         val dir = java.io.File(context.cacheDir, "shared").apply { mkdirs() }
-        val target = java.io.File(dir, "Resso.apk")
+        val target = java.io.File(dir, "VK-Music.apk")
         source.copyTo(target, overwrite = true)
         androidx.core.content.FileProvider.getUriForFile(
             context,

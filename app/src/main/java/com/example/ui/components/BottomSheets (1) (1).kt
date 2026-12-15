@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.EvaGlassSheet
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -95,7 +96,7 @@ fun QueueBottomSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = EvaSurface,
+        containerColor = EvaGlassSheet,
         contentColor = EvaTextPrimary
     ) {
         Column(
@@ -215,7 +216,7 @@ fun SongMenuBottomSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = EvaSurface,
+        containerColor = EvaGlassSheet,
         contentColor = EvaTextPrimary
     ) {
         Column(
@@ -365,7 +366,7 @@ fun CommentsBottomSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = EvaSurface,
+        containerColor = EvaGlassSheet,
         contentColor = EvaTextPrimary
     ) {
         Column(

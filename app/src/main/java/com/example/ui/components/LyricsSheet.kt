@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.EvaGlassSheet
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -68,7 +69,7 @@ fun LyricsBottomSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = EvaSurface,
+        containerColor = EvaGlassSheet,
         contentColor = EvaTextPrimary
     ) {
         Column(

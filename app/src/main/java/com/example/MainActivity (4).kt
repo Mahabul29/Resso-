@@ -1,5 +1,6 @@
 package com.example
 
+import com.example.ui.theme.glass
 import android.Manifest
 import android.content.pm.PackageManager
 import android.graphics.Color as AndroidColor
@@ -244,7 +245,6 @@ fun EvaMusicApp(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(EvaBackground)
-                    .background(Color.White.copy(alpha = 0.07f))
             ) {
                 if (!isMusicTab && currentSong != null) {
                     MiniPlayer(
@@ -256,8 +256,6 @@ fun EvaMusicApp(
                         onClick = { navigateToTab(EvaRoute.MusicTab) }
                     )
                 }
-
-                HorizontalDivider(color = EvaOutline.copy(alpha = 0.65f))
 
                 EvaBottomBar(
                     isMusicSelected = isMusicTab,
@@ -596,11 +594,18 @@ private fun EvaBottomBar(
     onSelectMe: () -> Unit,
     onSelectSettings: () -> Unit
 ) {
-    Row(
+    Box(
         modifier = Modifier
             .fillMaxWidth()
             .navigationBarsPadding()
-            .height(58.dp),
+            .padding(horizontal = 20.dp, vertical = 8.dp)
+    ) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(64.dp)
+            .glass(androidx.compose.foundation.shape.RoundedCornerShape(36.dp))
+            .padding(horizontal = 6.dp, vertical = 5.dp),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -637,6 +642,7 @@ private fun EvaBottomBar(
             modifier = Modifier.weight(1f)
         )
     }
+    }
 }
 
 @Composable
@@ -652,6 +658,14 @@ private fun BottomNavTab(
     Box(
         modifier = modifier
             .fillMaxSize()
+            .padding(horizontal = 2.dp)
+            .then(
+                if (selected) {
+                    Modifier.glass(androidx.compose.foundation.shape.RoundedCornerShape(30.dp), strength = 1.9f)
+                } else {
+                    Modifier
+                }
+            )
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
