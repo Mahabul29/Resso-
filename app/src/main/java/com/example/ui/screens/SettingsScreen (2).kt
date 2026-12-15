@@ -262,6 +262,13 @@ fun SettingsScreen(
                 }
             }
 
+            // Monetag ad - Profile card ke niche
+            com.example.ui.components.MonetagAd(
+                zoneId = com.example.util.AppConstants.ZONE_SETTINGS,
+                height = 100.dp,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
+            )
+
             // ---- Preferences ----
             SettingsSectionTitle(stringResource(R.string.section_preferences))
             SettingsCard {
