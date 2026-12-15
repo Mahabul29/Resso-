@@ -23,6 +23,7 @@ class UserPreferencesDataStore(private val context: Context) {
     private val eqEnabledKey = booleanPreferencesKey("eq_enabled")
     private val eqPresetKey = stringPreferencesKey("eq_preset")
     private val eqLevelsKey = stringPreferencesKey("eq_levels")
+    private val profilePhotoKey = stringPreferencesKey("profile_photo_path")
 
     private val defaultRandomName: String by lazy {
         "Listener${Random.nextInt(1000, 10000)}"
@@ -39,6 +40,17 @@ class UserPreferencesDataStore(private val context: Context) {
 
     val username: Flow<String> = context.evaPrefsDataStore.data.map { prefs ->
         prefs[usernameKey].orEmpty()
+    }
+
+    /** Path of the profile photo saved on this phone, or null when none was chosen. */
+    val profilePhotoPath: Flow<String?> = context.evaPrefsDataStore.data.map { prefs ->
+        prefs[profilePhotoKey]?.takeIf { it.isNotBlank() && java.io.File(it).exists() }
+    }
+
+    suspend fun setProfilePhotoPath(path: String?) {
+        context.evaPrefsDataStore.edit { prefs ->
+            if (path.isNullOrBlank()) prefs.remove(profilePhotoKey) else prefs[profilePhotoKey] = path
+        }
     }
 
     /** Languages the listener picked in Settings. Empty = no preference (default mix). */

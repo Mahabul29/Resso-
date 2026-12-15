@@ -23,6 +23,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Bedtime
+import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.HighQuality
 import androidx.compose.material.icons.filled.Info
@@ -43,6 +44,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -80,6 +82,7 @@ import com.example.ui.theme.EvaTextSecondary
 import com.example.util.AppLanguage
 import com.example.util.AudioQuality
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 private val SLEEP_TIMER_MINUTES = listOf(5, 10, 15, 30, 45, 60)
 
@@ -104,8 +107,28 @@ fun SettingsScreen(
     onJoinTelegram: () -> Unit,
     onDeleteAccount: (onFinished: (Boolean) -> Unit) -> Unit,
     versionName: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    profilePhotoPath: String? = null,
+    googlePhotoUrl: String? = null,
+    onProfilePhotoPicked: (String) -> Unit = {},
+    onRemoveProfilePhoto: () -> Unit = {}
 ) {
+    val photoContext = LocalContext.current
+    val photoScope = androidx.compose.runtime.rememberCoroutineScope()
+    val photoPicker = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()
+    ) { uri ->
+        if (uri != null) {
+            photoScope.launch {
+                val saved = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    com.example.util.ProfilePhoto.save(photoContext, uri)
+                }
+                if (saved != null) onProfilePhotoPicked(saved)
+            }
+        }
+    }
+    val photoModel: Any? = profilePhotoPath?.let { java.io.File(it) }
+        ?: googlePhotoUrl?.takeIf { it.isNotBlank() }
     var showEditProfile by remember { mutableStateOf(false) }
     var showAppLanguage by remember { mutableStateOf(false) }
     var showSleepTimer by remember { mutableStateOf(false) }
@@ -151,16 +174,49 @@ fun SettingsScreen(
                                 .size(56.dp)
                                 .clip(CircleShape)
                                 .background(EvaBackground)
-                                .border(2.dp, EvaAccentDiagonalGradient, CircleShape),
+                                .border(2.dp, EvaAccentDiagonalGradient, CircleShape)
+                                .clickable {
+                                    photoPicker.launch(
+                                        androidx.activity.result.PickVisualMediaRequest(
+                                            androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly
+                                        )
+                                    )
+                                }
+                                .testTag("settings_profile_photo"),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text(
-                                text = displayName.firstOrNull()?.uppercaseChar()?.toString() ?: "L",
-                                style = MaterialTheme.typography.titleLarge.copy(
-                                    color = Color.White,
-                                    fontWeight = FontWeight.ExtraBold
+                            if (photoModel != null) {
+                                coil.compose.AsyncImage(
+                                    model = photoModel,
+                                    contentDescription = "Profile photo",
+                                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                                    modifier = Modifier.fillMaxSize()
                                 )
-                            )
+                            } else {
+                                Text(
+                                    text = displayName.firstOrNull()?.uppercaseChar()?.toString() ?: "L",
+                                    style = MaterialTheme.typography.titleLarge.copy(
+                                        color = Color.White,
+                                        fontWeight = FontWeight.ExtraBold
+                                    )
+                                )
+                            }
+                            // Small camera badge so it is clear the photo can be changed.
+                            Box(
+                                modifier = Modifier
+                                    .align(Alignment.BottomEnd)
+                                    .size(20.dp)
+                                    .clip(CircleShape)
+                                    .background(Color(0xCC0E0C13)),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.CameraAlt,
+                                    contentDescription = null,
+                                    tint = Color.White,
+                                    modifier = Modifier.size(12.dp)
+                                )
+                            }
                         }
                         Spacer(modifier = Modifier.width(14.dp))
                         Column(modifier = Modifier.weight(1f)) {
@@ -182,6 +238,14 @@ fun SettingsScreen(
                         }
                     }
                     Spacer(modifier = Modifier.height(14.dp))
+                    if (profilePhotoPath != null) {
+                        androidx.compose.material3.TextButton(
+                            onClick = onRemoveProfilePhoto,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(text = "Remove photo", color = EvaTextSecondary)
+                        }
+                    }
                     OutlinedButton(
                         onClick = { showEditProfile = true },
                         modifier = Modifier

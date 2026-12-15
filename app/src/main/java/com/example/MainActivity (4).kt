@@ -197,6 +197,7 @@ fun EvaMusicApp(
     val meArtists by viewModel.meArtists.collectAsStateWithLifecycle()
     val followedArtistNames by viewModel.followedArtistNames.collectAsStateWithLifecycle()
     val username by viewModel.username.collectAsStateWithLifecycle()
+    val profilePhotoPath by viewModel.profilePhotoPath.collectAsStateWithLifecycle()
     val musicLanguages by viewModel.musicLanguages.collectAsStateWithLifecycle()
     val artistSearchState by viewModel.artistSearchState.collectAsStateWithLifecycle()
     val sleepTimerEndMs by viewModel.sleepTimerEndMs.collectAsStateWithLifecycle()
@@ -358,6 +359,7 @@ fun EvaMusicApp(
                 MeScreen(
                     displayName = displayName,
                     authUser = authUser,
+                    profilePhotoPath = profilePhotoPath,
                     likedSongs = likedSongs,
                     artists = meArtists,
                     historySongs = historySongs,
@@ -394,6 +396,10 @@ fun EvaMusicApp(
                     displayName = displayName,
                     username = username,
                     email = authUser?.email,
+                    profilePhotoPath = profilePhotoPath,
+                    googlePhotoUrl = authUser?.photoUrl?.toString(),
+                    onProfilePhotoPicked = { path -> viewModel.setProfilePhotoPath(path) },
+                    onRemoveProfilePhoto = { viewModel.setProfilePhotoPath(null) },
                     musicLanguages = musicLanguages,
                     appLanguage = AppLanguage.get(context),
                     sleepTimerEndMs = sleepTimerEndMs,

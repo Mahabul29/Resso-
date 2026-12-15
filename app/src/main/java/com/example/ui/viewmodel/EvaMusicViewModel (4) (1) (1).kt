@@ -102,6 +102,16 @@ class EvaMusicViewModel(
     val username: StateFlow<String> = repository.prefs.username
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), "")
 
+    val profilePhotoPath: StateFlow<String?> = repository.prefs.profilePhotoPath
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), null)
+
+    fun setProfilePhotoPath(path: String?) {
+        viewModelScope.launch {
+            repository.prefs.setProfilePhotoPath(path)
+            _snackbarEvents.tryEmit(if (path == null) "Profile photo removed" else "Profile photo updated")
+        }
+    }
+
     // People + artists shown above the song results while searching in Explore.
     private val _exploreArtists = MutableStateFlow<List<ArtistInfo>>(emptyList())
     val exploreArtists: StateFlow<List<ArtistInfo>> = _exploreArtists.asStateFlow()

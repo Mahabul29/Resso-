@@ -93,6 +93,7 @@ import com.google.firebase.auth.FirebaseUser
 fun MeScreen(
     displayName: String,
     authUser: FirebaseUser?,
+    profilePhotoPath: String? = null,
     likedSongs: List<Song>,
     artists: List<ArtistInfo>,
     historySongs: List<Song>,
@@ -169,9 +170,10 @@ fun MeScreen(
                     ) {
                         val photoUrl = authUser?.photoUrl?.toString()
                             ?.replace(Regex("=s\\d+-c$"), "=s256-c")
-                        if (!photoUrl.isNullOrBlank()) {
+                        val photoModel: Any? = profilePhotoPath?.let { java.io.File(it) } ?: photoUrl?.takeIf { it.isNotBlank() }
+                        if (photoModel != null) {
                             AsyncImage(
-                                model = photoUrl,
+                                model = photoModel,
                                 contentDescription = "Profile photo",
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier.fillMaxSize()
