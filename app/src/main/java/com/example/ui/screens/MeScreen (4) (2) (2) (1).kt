@@ -382,6 +382,14 @@ fun MeScreen(
                                     onClick = { onPlaySong(song) },
                                     onMenuClick = { onOpenMenu(song) }
                                 )
+                                // Monetag ad - 3rd liked song ke baad
+                                if (idx == 2) {
+                                    MonetagAd(
+                                        zoneId = com.example.util.AppConstants.ZONE_LIKED_THIRD,
+                                        height = 100.dp,
+                                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                                    )
+                                }
                                 // Monetag ad - har 7 liked songs ke baad
                                 if ((idx + 1) % com.example.util.AppConstants.LIKED_SONGS_AD_INTERVAL == 0) {
                                     MonetagAd(

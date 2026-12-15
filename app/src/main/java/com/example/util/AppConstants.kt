@@ -21,6 +21,7 @@ object AppConstants {
     const val ZONE_PROFILE = "12335694"          // Profile ke niche
     const val ZONE_LIKED_TOP = "12335696"        // Liked Songs, list ke upar
     const val ZONE_LIKED_BOTTOM = "12335697"     // Liked Songs, list ke neeche
+    const val ZONE_LIKED_THIRD = "12335703"      // Liked Songs, 3rd song ke baad
     const val ZONE_SETTINGS = "12335702"         // Settings, Profile card ke niche
     const val ZONE_EXPLORE_LIST = "12335695"     // Explore, trending / search list me 5th song ke baad
 
