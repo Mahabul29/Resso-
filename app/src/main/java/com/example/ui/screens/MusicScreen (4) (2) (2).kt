@@ -686,15 +686,14 @@ private fun SongFeedPage(
                     .padding(horizontal = 14.dp, vertical = 12.dp)
             )
 
-            // Monetag ad - photo ke beech me
+            // Monetag ad - photo me upar, Lyrics button ke neeche (button ko nahi dhakta)
             if (showAd) {
                 MonetagAd(
                     zoneId = com.example.util.AppConstants.ZONE_MUSIC_PHOTO,
                     height = 100.dp,
                     modifier = Modifier
-                        .align(Alignment.Center)
-                        .padding(horizontal = 12.dp)
-                        .graphicsLayer { translationY = -70.dp.toPx() }
+                        .align(Alignment.TopCenter)
+                        .padding(start = 12.dp, end = 12.dp, top = 48.dp)
                 )
             }
 
