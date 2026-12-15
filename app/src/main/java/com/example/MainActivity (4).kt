@@ -598,14 +598,14 @@ private fun EvaBottomBar(
         modifier = Modifier
             .fillMaxWidth()
             .navigationBarsPadding()
-            .padding(horizontal = 20.dp, vertical = 8.dp)
+            .padding(horizontal = 36.dp, vertical = 6.dp)
     ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(64.dp)
-            .glass(androidx.compose.foundation.shape.RoundedCornerShape(36.dp))
-            .padding(horizontal = 6.dp, vertical = 5.dp),
+            .height(50.dp)
+            .glass(androidx.compose.foundation.shape.RoundedCornerShape(30.dp))
+            .padding(horizontal = 4.dp, vertical = 4.dp),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -661,7 +661,7 @@ private fun BottomNavTab(
             .padding(horizontal = 2.dp)
             .then(
                 if (selected) {
-                    Modifier.glass(androidx.compose.foundation.shape.RoundedCornerShape(30.dp), strength = 1.9f)
+                    Modifier.glass(androidx.compose.foundation.shape.RoundedCornerShape(24.dp), strength = 1.9f)
                 } else {
                     Modifier
                 }
@@ -679,12 +679,13 @@ private fun BottomNavTab(
                 imageVector = icon,
                 contentDescription = label,
                 tint = contentColor,
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier.size(19.dp)
             )
-            Spacer(modifier = Modifier.height(2.dp))
+            Spacer(modifier = Modifier.height(1.dp))
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelSmall.copy(
+                    fontSize = 9.sp,
                     color = contentColor,
                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
                 )

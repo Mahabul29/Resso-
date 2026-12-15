@@ -43,7 +43,7 @@ fun Modifier.glassPageBackground(): Modifier = this
     .drawBehind {
         drawCircle(
             brush = Brush.radialGradient(
-                colors = listOf(Color(0x55FF2D5F), Color.Transparent),
+                colors = listOf(Color(0x73FF2D5F), Color.Transparent),
                 center = Offset(size.width * 0.1f, size.height * 0.08f),
                 radius = size.width * 0.85f
             ),
@@ -52,7 +52,7 @@ fun Modifier.glassPageBackground(): Modifier = this
         )
         drawCircle(
             brush = Brush.radialGradient(
-                colors = listOf(Color(0x44FF7A45), Color.Transparent),
+                colors = listOf(Color(0x59FF7A45), Color.Transparent),
                 center = Offset(size.width * 0.95f, size.height * 0.62f),
                 radius = size.width * 0.9f
             ),
@@ -61,12 +61,18 @@ fun Modifier.glassPageBackground(): Modifier = this
         )
         drawCircle(
             brush = Brush.radialGradient(
-                colors = listOf(Color(0x334B6BFF), Color.Transparent),
+                colors = listOf(Color(0x474B6BFF), Color.Transparent),
                 center = Offset(size.width * 0.2f, size.height * 0.98f),
                 radius = size.width * 0.8f
             ),
             radius = size.width * 0.8f,
             center = Offset(size.width * 0.2f, size.height * 0.98f)
+        )
+        // Frosted veil over the whole page.
+        drawRect(
+            brush = Brush.verticalGradient(
+                listOf(Color.White.copy(alpha = 0.07f), Color.White.copy(alpha = 0.02f))
+            )
         )
     }
 

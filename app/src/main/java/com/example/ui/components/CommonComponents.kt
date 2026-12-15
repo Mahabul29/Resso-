@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.theme.glass
 import android.os.Build
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -174,8 +175,10 @@ fun SongListRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 4.dp)
+            .glass(RoundedCornerShape(16.dp), strength = 0.7f)
             .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .padding(horizontal = 10.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (rankNumber != null) {
