@@ -366,6 +366,14 @@ fun MeScreen(
                                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
                             )
                         }
+                        // Monetag ad - Liked Songs ke upar
+                        item(key = "liked_ad_top") {
+                            MonetagAd(
+                                zoneId = com.example.util.AppConstants.ZONE_LIKED_TOP,
+                                height = 100.dp,
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                            )
+                        }
                         itemsIndexed(likedSongs, key = { _, song -> "liked_${song.id}" }) { idx, song ->
                             Column {
                                 SongListRow(
@@ -383,6 +391,14 @@ fun MeScreen(
                                     )
                                 }
                             }
+                        }
+                        // Monetag ad - Liked Songs ke neeche
+                        item(key = "liked_ad_bottom") {
+                            MonetagAd(
+                                zoneId = com.example.util.AppConstants.ZONE_LIKED_BOTTOM,
+                                height = 100.dp,
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                            )
                         }
                     }
                 }
