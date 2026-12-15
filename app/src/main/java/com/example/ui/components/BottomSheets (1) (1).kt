@@ -136,6 +136,14 @@ fun QueueBottomSheet(
                 modifier = Modifier.fillMaxWidth(),
                 contentPadding = PaddingValues(vertical = 8.dp)
             ) {
+                // Monetag ad - Up Next list ke sabse upar
+                item(key = "up_next_ad_top") {
+                    MonetagAd(
+                        zoneId = com.example.util.AppConstants.ZONE_UP_NEXT_TOP,
+                        height = 100.dp,
+                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
+                    )
+                }
                 itemsIndexed(queue, key = { index, song -> "${song.id}_$index" }) { index, song ->
                     val isCurrent = index == currentIndex
                     Column {
@@ -192,6 +200,14 @@ fun QueueBottomSheet(
                         )
                     }
                     }
+                }
+                // Monetag ad - Up Next list ke sabse neeche
+                item(key = "up_next_ad_bottom") {
+                    MonetagAd(
+                        zoneId = com.example.util.AppConstants.ZONE_UP_NEXT_BOTTOM,
+                        height = 100.dp,
+                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
+                    )
                 }
             }
         }
