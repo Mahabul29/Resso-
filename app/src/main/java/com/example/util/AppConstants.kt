@@ -19,6 +19,7 @@ object AppConstants {
     const val ZONE_MUSIC_PHOTO = "12335692"      // Music page, photo ke beech me
     const val ZONE_EXPLORE_RECENT = "12335693"   // Explore, recent searches ke niche
     const val ZONE_PROFILE = "12335694"          // Profile ke niche
+    const val ZONE_EXPLORE_LIST = "12335695"     // Explore, trending / search list me 5th song ke baad
 
     // Up Next: list ke sabse upar aur sabse neeche ek-ek ad
     const val ZONE_UP_NEXT_TOP = "12335693"

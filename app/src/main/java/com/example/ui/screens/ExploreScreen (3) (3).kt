@@ -287,6 +287,7 @@ fun ExploreScreen(
                             }
                         } else {
                             itemsIndexed(results, key = { idx, s -> "search_${s.id}_$idx" }) { idx, song ->
+                                Column {
                                 SongListRow(
                                     song = song,
                                     isCurrentlyPlaying = song.id == currentSongId,
@@ -299,6 +300,14 @@ fun ExploreScreen(
                                     },
                                     onMenuClick = { onOpenMenu(song) }
                                 )
+                                if (idx == 4) {
+                                    MonetagAd(
+                                        zoneId = com.example.util.AppConstants.ZONE_EXPLORE_LIST,
+                                        height = 100.dp,
+                                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                                    )
+                                }
+                                }
                             }
                         }
                     }
@@ -349,6 +358,7 @@ fun ExploreScreen(
                     is UiState.Success -> {
                         val trending = trendingState.data
                         itemsIndexed(trending, key = { idx, s -> "trend_${s.id}_$idx" }) { idx, song ->
+                            Column {
                             SongListRow(
                                 song = song,
                                 rankNumber = idx + 1,
@@ -362,6 +372,14 @@ fun ExploreScreen(
                                 },
                                 onMenuClick = { onOpenMenu(song) }
                             )
+                                if (idx == 4) {
+                                    MonetagAd(
+                                        zoneId = com.example.util.AppConstants.ZONE_EXPLORE_LIST,
+                                        height = 100.dp,
+                                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                                    )
+                                }
+                            }
                         }
                     }
                 }
