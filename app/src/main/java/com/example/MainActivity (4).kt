@@ -1,6 +1,5 @@
 package com.example
 
-import com.example.ui.theme.glass
 import android.Manifest
 import android.content.pm.PackageManager
 import android.graphics.Color as AndroidColor
@@ -57,7 +56,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.credentials.CredentialManager
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -257,6 +255,8 @@ fun EvaMusicApp(
                         onClick = { navigateToTab(EvaRoute.MusicTab) }
                     )
                 }
+
+                HorizontalDivider(color = EvaOutline.copy(alpha = 0.65f))
 
                 EvaBottomBar(
                     isMusicSelected = isMusicTab,
@@ -595,18 +595,12 @@ private fun EvaBottomBar(
     onSelectMe: () -> Unit,
     onSelectSettings: () -> Unit
 ) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .navigationBarsPadding()
-            .padding(horizontal = 36.dp, vertical = 6.dp)
-    ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(50.dp)
-            .glass(androidx.compose.foundation.shape.RoundedCornerShape(30.dp))
-            .padding(horizontal = 4.dp, vertical = 4.dp),
+            .background(EvaBackground)
+            .navigationBarsPadding()
+            .height(58.dp),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -643,7 +637,6 @@ private fun EvaBottomBar(
             modifier = Modifier.weight(1f)
         )
     }
-    }
 }
 
 @Composable
@@ -659,14 +652,6 @@ private fun BottomNavTab(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .padding(horizontal = 2.dp)
-            .then(
-                if (selected) {
-                    Modifier.glass(androidx.compose.foundation.shape.RoundedCornerShape(24.dp), strength = 1.9f)
-                } else {
-                    Modifier
-                }
-            )
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -680,13 +665,12 @@ private fun BottomNavTab(
                 imageVector = icon,
                 contentDescription = label,
                 tint = contentColor,
-                modifier = Modifier.size(19.dp)
+                modifier = Modifier.size(24.dp)
             )
-            Spacer(modifier = Modifier.height(1.dp))
+            Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelSmall.copy(
-                    fontSize = 9.sp,
                     color = contentColor,
                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
                 )
