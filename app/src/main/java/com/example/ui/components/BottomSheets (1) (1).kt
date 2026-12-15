@@ -189,6 +189,14 @@ fun QueueBottomSheet(
                             )
                         }
                     }
+                    // Monetag ad - 3rd song ke baad
+                    if (index == 2) {
+                        MonetagAd(
+                            zoneId = com.example.util.AppConstants.ZONE_UP_NEXT_THIRD,
+                            height = 100.dp,
+                            modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
+                        )
+                    }
                     // Monetag ad - har 8 songs ke baad
                     if ((index + 1) % com.example.util.AppConstants.UP_NEXT_AD_INTERVAL == 0) {
                         val zones = com.example.util.AppConstants.ZONES_UP_NEXT

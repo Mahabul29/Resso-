@@ -28,6 +28,7 @@ object AppConstants {
     // Up Next: list ke sabse upar aur sabse neeche ek-ek ad
     const val ZONE_UP_NEXT_TOP = "12335693"
     const val ZONE_UP_NEXT_BOTTOM = "12335694"
+    const val ZONE_UP_NEXT_THIRD = "12335704"   // Up Next, 3rd song ke baad
 
     // Up Next ads: har 8 songs ke baad agla zone (cycle hota rehta hai)
     val ZONES_UP_NEXT = listOf(
