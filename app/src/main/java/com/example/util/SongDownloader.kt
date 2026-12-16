@@ -21,14 +21,14 @@ object SongDownloader {
         fun request(): DownloadManager.Request =
             DownloadManager.Request(Uri.parse(url))
                 .setTitle("${song.title} - ${song.artist}")
-                .setDescription("Storm Music • $kbps kbps")
+                .setDescription("EvaSong • $kbps kbps")
                 .setMimeType("audio/mp4")
                 .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
 
         return try {
-            // Public Music/Storm Music folder (no permission needed on Android 10+).
+            // Public Music/EvaSong folder (no permission needed on Android 10+).
             manager.enqueue(
-                request().setDestinationInExternalPublicDir(Environment.DIRECTORY_MUSIC, "Storm Music/$name")
+                request().setDestinationInExternalPublicDir(Environment.DIRECTORY_MUSIC, "EvaSong/$name")
             )
             true
         } catch (_: Exception) {
@@ -47,6 +47,6 @@ object SongDownloader {
     private fun buildFileName(song: Song, kbps: Int): String {
         val raw = "${song.title} - ${song.firstArtist} ($kbps kbps)"
         val safe = raw.replace(Regex("[\\\\/:*?\"<>|]"), "").replace(Regex("\\s+"), " ").trim().take(100)
-        return "${safe.ifBlank { "Storm Music song" }}.m4a"
+        return "${safe.ifBlank { "EvaSong song" }}.m4a"
     }
 }

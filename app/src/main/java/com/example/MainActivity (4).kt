@@ -119,7 +119,7 @@ class MainActivity : ComponentActivity() {
         )
         setContent {
             EvaMusicTheme {
-                // Storm Music splash shown on app open, then fades out over the app.
+                // EvaSong splash shown on app open, then fades out over the app.
                 var showSplash by rememberSaveable { mutableStateOf(true) }
                 LaunchedEffect(Unit) {
                     delay(SPLASH_DURATION_MS)
@@ -131,7 +131,7 @@ class MainActivity : ComponentActivity() {
                         visible = showSplash,
                         exit = fadeOut(animationSpec = tween(durationMillis = 400))
                     ) {
-                        StormSplash()
+                        EvaSongSplash()
                     }
                 }
             }
@@ -142,7 +142,7 @@ class MainActivity : ComponentActivity() {
 private const val SPLASH_DURATION_MS = 1800L
 
 @Composable
-private fun StormSplash() {
+private fun EvaSongSplash() {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -156,7 +156,7 @@ private fun StormSplash() {
         contentAlignment = Alignment.Center
     ) {
         Image(
-            painter = painterResource(id = R.drawable.splash_storm_music),
+            painter = painterResource(id = R.drawable.splash_evasong),
             contentDescription = null,
             contentScale = ContentScale.Fit,
             modifier = Modifier.fillMaxSize()

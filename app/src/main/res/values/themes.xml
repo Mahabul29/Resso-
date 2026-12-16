@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.StormMusic" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.EvaSong" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/eva_background</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
-    <!-- Launch theme: plain black so it blends into the in-app Storm Music splash. -->
-    <style name="Theme.StormMusic.Splash" parent="Theme.StormMusic">
+    <!-- Launch theme: plain black so it blends into the in-app EvaSong splash. -->
+    <style name="Theme.EvaSong.Splash" parent="Theme.EvaSong">
         <item name="android:windowBackground">@android:color/black</item>
     </style>
 </resources>

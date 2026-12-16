@@ -397,7 +397,7 @@ fun MusicScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Filled.Reply,
-                            contentDescription = "Share Storm Music",
+                            contentDescription = "Share EvaSong",
                             tint = Color.White,
                             modifier = Modifier
                                 .size(26.dp)
