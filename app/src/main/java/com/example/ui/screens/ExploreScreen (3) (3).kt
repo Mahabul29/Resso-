@@ -27,9 +27,11 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -94,6 +96,9 @@ fun ExploreScreen(
     onOpenArtist: (artistName: String, imageUrl: String) -> Unit,
     onOpenUser: (uid: String) -> Unit,
     onRetryTrending: () -> Unit,
+    aiEnabled: Boolean = false,
+    aiState: UiState<List<Song>> = UiState.Loading,
+    onRefreshAi: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val isSearching = searchQuery.isNotBlank()
@@ -313,6 +318,70 @@ fun ExploreScreen(
                     }
                 }
             } else {
+                if (aiEnabled) {
+                    item(key = "ai_header") {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(start = 16.dp, end = 4.dp, top = 10.dp, bottom = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.AutoAwesome,
+                                contentDescription = null,
+                                tint = EvaPinkRed,
+                                modifier = Modifier.size(22.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = stringResource(R.string.ai_suggestions_title),
+                                style = MaterialTheme.typography.titleLarge.copy(color = EvaTextPrimary),
+                                modifier = Modifier.weight(1f)
+                            )
+                            IconButton(onClick = onRefreshAi) {
+                                Icon(
+                                    imageVector = Icons.Filled.Refresh,
+                                    contentDescription = stringResource(R.string.ai_suggestions_refresh),
+                                    tint = EvaTextSecondary
+                                )
+                            }
+                        }
+                    }
+                    when (aiState) {
+                        is UiState.Loading -> {
+                            item(key = "ai_loading") {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(vertical = 28.dp),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    CircularProgressIndicator(color = EvaPinkRed)
+                                }
+                            }
+                        }
+                        is UiState.Error -> {
+                            item(key = "ai_error") {
+                                Text(
+                                    text = aiState.message,
+                                    style = MaterialTheme.typography.bodyMedium.copy(color = EvaTextSecondary),
+                                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)
+                                )
+                            }
+                        }
+                        is UiState.Success -> {
+                            val aiSongs = aiState.data
+                            itemsIndexed(aiSongs, key = { idx, s -> "ai_${s.id}_$idx" }) { idx, song ->
+                                SongListRow(
+                                    song = song,
+                                    isCurrentlyPlaying = song.id == currentSongId,
+                                    onClick = { onPlaySongFromList(aiSongs, idx, "AI Suggestions") },
+                                    onMenuClick = { onOpenMenu(song) }
+                                )
+                            }
+                        }
+                    }
+                }
                 item {
                     Text(
                         text = stringResource(R.string.trending_title),

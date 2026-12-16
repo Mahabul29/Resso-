@@ -12,6 +12,7 @@ import com.example.data.model.ArtistInfo
 import com.example.data.model.EqSettings
 import com.example.data.model.Lyrics
 import com.example.data.model.Song
+import com.example.data.remote.GeminiClient
 import com.example.data.model.SongComment
 import com.example.data.model.SongStats
 import com.example.data.model.UserProfile
@@ -234,6 +235,38 @@ class EvaMusicViewModel(
     private var suggestRelatedAfterListen = true
     private var relatedHandledFor: String? = null
     private var trendingDay: String? = null
+
+    // --- AI suggestions (Gemini) ---
+    private val _aiSuggestionsState = MutableStateFlow<UiState<List<Song>>>(UiState.Loading)
+    val aiSuggestionsState: StateFlow<UiState<List<Song>>> = _aiSuggestionsState.asStateFlow()
+
+    /** False when no Gemini key was packaged into the app: the section is then hidden. */
+    val aiSuggestionsAvailable: Boolean = GeminiClient.isConfigured
+
+    private var aiJob: Job? = null
+    private var aiLoadedAtMs = 0L
+
+    fun loadAiSuggestions(force: Boolean = false) {
+        if (!aiSuggestionsAvailable) return
+        if (aiJob?.isActive == true) return
+        val fresh = _aiSuggestionsState.value is UiState.Success &&
+            System.currentTimeMillis() - aiLoadedAtMs < AI_SUGGESTIONS_TTL_MS
+        if (!force && fresh) return
+        aiJob = viewModelScope.launch {
+            _aiSuggestionsState.value = UiState.Loading
+            repository.fetchAiSuggestions().fold(
+                onSuccess = {
+                    aiLoadedAtMs = System.currentTimeMillis()
+                    _aiSuggestionsState.value = UiState.Success(it)
+                },
+                onFailure = {
+                    _aiSuggestionsState.value =
+                        UiState.Error("Couldn't load AI suggestions. Tap refresh to try again.")
+                }
+            )
+        }
+    }
+
 
     init {
         viewModelScope.launch {
@@ -721,3 +754,5 @@ class EvaMusicViewModel(
         }
     }
 }
+
+private const val AI_SUGGESTIONS_TTL_MS = 6 * 60 * 60 * 1000L

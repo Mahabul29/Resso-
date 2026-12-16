@@ -133,4 +133,6 @@
     <string name="local_permission_message">Allow access to play the songs saved on your phone.</string>
     <string name="local_allow">Allow access</string>
     <string name="local_empty">No songs found on this phone.</string>
+    <string name="ai_suggestions_title">AI Suggestions for you</string>
+    <string name="ai_suggestions_refresh">Refresh AI suggestions</string>
 </resources>

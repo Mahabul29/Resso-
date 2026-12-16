@@ -226,6 +226,7 @@ fun EvaMusicApp(
     val authUser by viewModel.authUser.collectAsStateWithLifecycle()
     val feedState by viewModel.feedState.collectAsStateWithLifecycle()
     val trendingState by viewModel.trendingState.collectAsStateWithLifecycle()
+    val aiSuggestions by viewModel.aiSuggestionsState.collectAsStateWithLifecycle()
     val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
     val selectedCategory by viewModel.selectedCategory.collectAsStateWithLifecycle()
     val searchResultsState by viewModel.searchResultsState.collectAsStateWithLifecycle()
@@ -375,6 +376,8 @@ fun EvaMusicApp(
             }
 
             composable<EvaRoute.ExploreTab> {
+                // Loads once (cached for 6h); the refresh button forces a new request.
+                LaunchedEffect(Unit) { viewModel.loadAiSuggestions() }
                 ExploreScreen(
                     searchQuery = searchQuery,
                     selectedCategory = selectedCategory,
@@ -398,7 +401,10 @@ fun EvaMusicApp(
                         navController.navigate(EvaRoute.Artist(artistName, imageUrl))
                     },
                     onOpenUser = { uid -> navController.navigate(EvaRoute.UserProfile(uid)) },
-                    onRetryTrending = { viewModel.loadInitialFeedAndTrending() }
+                    onRetryTrending = { viewModel.loadInitialFeedAndTrending() },
+                    aiEnabled = viewModel.aiSuggestionsAvailable,
+                    aiState = aiSuggestions,
+                    onRefreshAi = { viewModel.loadAiSuggestions(force = true) }
                 )
             }
 

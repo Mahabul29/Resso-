@@ -17,6 +17,7 @@ import com.example.data.model.SongComment
 import com.example.data.model.SongStats
 import com.example.data.model.UserProfile
 import com.example.data.model.ViewedProfile
+import com.example.data.remote.GeminiClient
 import com.example.data.remote.JioSaavnApi
 import com.example.data.remote.JioSaavnParser
 import com.example.util.AppConstants
@@ -138,6 +139,73 @@ class MusicRepository(
                 return@withContext Result.success(fallbackSongs)
             }
             Result.success(emptyList())
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    /**
+     * "AI Suggestions": sends the listener's taste (liked songs, recent plays, followed artists,
+     * chosen languages) to Gemini, then looks every recommended song up on the music API so it
+     * is playable. Songs the listener already liked or recently played are left out.
+     */
+    suspend fun fetchAiSuggestions(limit: Int = 12): Result<List<Song>> = withContext(Dispatchers.IO) {
+        if (!GeminiClient.isConfigured) {
+            return@withContext Result.failure(IllegalStateException("AI suggestions are not set up."))
+        }
+        try {
+            val liked = likedSongs.first()
+            val recent = historySongs.first()
+            val artists = followedArtists.first().map { it.artistName }
+            val languages = prefs.musicLanguages.first()
+
+            fun line(s: Song) = "${s.title} - ${s.firstArtist}"
+            val likedLines = liked.take(30).joinToString("\n") { "- ${line(it)}" }
+            val recentLines = recent.distinctBy { it.id }.take(30).joinToString("\n") { "- ${line(it)}" }
+            val hasTaste = liked.isNotEmpty() || recent.isNotEmpty() || artists.isNotEmpty()
+
+            val prompt = buildString {
+                appendLine("You are the recommendation engine of a music streaming app.")
+                if (hasTaste) {
+                    appendLine("Listener taste:")
+                    if (likedLines.isNotEmpty()) appendLine("Liked songs:\n$likedLines")
+                    if (recentLines.isNotEmpty()) appendLine("Recently played:\n$recentLines")
+                    if (artists.isNotEmpty()) appendLine("Followed artists: ${artists.take(15).joinToString(", ")}")
+                } else {
+                    appendLine("The listener is new, so suggest currently popular crowd-pleasers.")
+                }
+                if (languages.isNotEmpty()) appendLine("Preferred languages: ${languages.joinToString(", ")}")
+                appendLine()
+                appendLine("Suggest $limit songs this listener would enjoy that are NOT in the lists above.")
+                appendLine("Mix a few songs by artists they already like with some fresh discoveries in a similar style.")
+                appendLine("Only suggest real, well-known songs that exist on streaming apps, with the correct artist.")
+                appendLine("Reply with a JSON array only, like: [{\"title\":\"Song name\",\"artist\":\"Main artist\"}]")
+            }
+
+            val picks = GeminiClient.suggestSongs(prompt)
+            val blockedIds = (liked + recent).map { it.id }.toSet()
+
+            val resolved = coroutineScope {
+                picks.take(limit + 4).map { pick ->
+                    async {
+                        val found = searchSongs("${pick.title} ${pick.artist}".trim(), limit = 3)
+                            .getOrNull()
+                            .orEmpty()
+                        found.firstOrNull { it.title.contains(pick.title, ignoreCase = true) }
+                            ?: found.firstOrNull()
+                    }
+                }.awaitAll()
+            }
+            val songs = resolved.filterNotNull()
+                .distinctBy { it.id }
+                .filter { it.id !in blockedIds }
+                .take(limit)
+
+            if (songs.isEmpty()) {
+                Result.failure(IllegalStateException("No suggestions right now. Try again."))
+            } else {
+                Result.success(songs)
+            }
         } catch (e: Exception) {
             Result.failure(e)
         }

@@ -133,4 +133,6 @@
     <string name="local_permission_message">फ़ोन में सेव गाने चलाने के लिए एक्सेस दें।</string>
     <string name="local_allow">एक्सेस दें</string>
     <string name="local_empty">इस फ़ोन में कोई गाना नहीं मिला।</string>
+    <string name="ai_suggestions_title">आपके लिए AI सुझाव</string>
+    <string name="ai_suggestions_refresh">AI सुझाव रिफ्रेश करें</string>
 </resources>
