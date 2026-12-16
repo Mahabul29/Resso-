@@ -1,5 +1,5 @@
 {
-  "name": "VK Music",
+  "name": "Storm Music",
   "description": "A vertical swipe music streaming app with vertical swipe player, background Media3 playback, artist discovery, and live song comments.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

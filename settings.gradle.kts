@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "VKMusic"
+rootProject.name = "StormMusic"
 
 include(":app")

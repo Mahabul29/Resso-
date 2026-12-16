@@ -8,7 +8,7 @@ import kotlin.random.Random
 object AppConstants {
     // Update this single constant with your Play Store or website link
     const val APP_LINK = "https://play.google.com/store/apps/details?id=com.aistudio.evamusic.rkmpzq"
-    const val SHARE_MESSAGE = "Listen to unlimited music on VK Music \uD83C\uDFA7 $APP_LINK"
+    const val SHARE_MESSAGE = "Listen to unlimited music on Storm Music \uD83C\uDFA7 $APP_LINK"
 
     // ---- Monetag ads ----
     // Ads WebView me load hote hain (native Android app me service worker sw.js kaam nahi karta).
@@ -197,7 +197,7 @@ fun shareApp(context: Context) {
     val apkUri = try {
         val source = java.io.File(context.applicationInfo.sourceDir)
         val dir = java.io.File(context.cacheDir, "shared").apply { mkdirs() }
-        val target = java.io.File(dir, "VK-Music.apk")
+        val target = java.io.File(dir, "Storm-Music.apk")
         source.copyTo(target, overwrite = true)
         androidx.core.content.FileProvider.getUriForFile(
             context,
