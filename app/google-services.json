@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:798262728052:android:33f58a315d97ff584fc821",
         "android_client_info": {
-          "package_name": "com.aistudio.evamusic.rkmpzq"
+          "package_name": "com.evasong.app"
         }
       },
       "oauth_client": [
@@ -17,7 +17,7 @@
           "client_id": "798262728052-hi9jj0pcgc912gtmmg9caajt59u1bliu.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.aistudio.evamusic.rkmpzq",
+            "package_name": "com.evasong.app",
             "certificate_hash": "03d6cad95489eb42860dfdf8251950e63bc1bfd0"
           }
         },

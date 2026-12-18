@@ -7,7 +7,7 @@ import kotlin.random.Random
 
 object AppConstants {
     // Update this single constant with your Play Store or website link
-    const val APP_LINK = "https://play.google.com/store/apps/details?id=com.aistudio.evamusic.rkmpzq"
+    const val APP_LINK = "https://play.google.com/store/apps/details?id=com.evasong.app"
     const val SHARE_MESSAGE = "Listen to unlimited music on EvaSong \uD83C\uDFA7 $APP_LINK"
 
     // ---- Monetag ads ----
